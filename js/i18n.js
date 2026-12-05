@@ -122,8 +122,6 @@
       'install.ios': '아이폰: 사파리 공유(□↑) → "홈 화면에 추가"',
       'install.button': '지금 설치',
 
-      'support.coupang': '쿠팡쇼핑으로 아프리카 후원하기',
-
       'footer.desc': '매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다.',
       'footer.links': '관련 사이트',
       'footer.contact': '문의',
@@ -225,8 +223,6 @@
       'install.android': 'Android: Chrome menu (⋮) → "Add to Home screen"',
       'install.ios': 'iPhone: Safari Share (□↑) → "Add to Home Screen"',
       'install.button': 'Install now',
-
-      'support.coupang': 'Support Africa by shopping on Coupang',
 
       'footer.desc': 'Prayer, worship, Bible reading and sermons for your daily walk with God — all in one place.',
       'footer.links': 'Related Sites',
@@ -330,8 +326,6 @@
       'install.ios': 'iPhone：Safari共有（□↑）→「ホーム画面に追加」',
       'install.button': '今すぐインストール',
 
-      'support.coupang': 'Coupangでのお買い物でアフリカを支援',
-
       'footer.desc': '日々の信仰生活に必要な祈り、賛美、聖書、説教をひとつにまとめました。',
       'footer.links': '関連サイト',
       'footer.contact': 'お問い合わせ',
@@ -433,8 +427,6 @@
       'install.android': 'Android：Chrome 菜单（⋮）→“添加到主屏幕”',
       'install.ios': 'iPhone：Safari 分享（□↑）→“添加到主屏幕”',
       'install.button': '立即安装',
-
-      'support.coupang': '通过 Coupang 购物支援非洲',
 
       'footer.desc': '日常灵修所需的祷告、赞美、圣经与讲道，汇集于一处。',
       'footer.links': '相关网站',
@@ -538,8 +530,6 @@
       'install.ios': 'iPhone: Compartir en Safari (□↑) → "Añadir a inicio"',
       'install.button': 'Instalar ahora',
 
-      'support.coupang': 'Apoya a África comprando en Coupang',
-
       'footer.desc': 'Oración, alabanza, Biblia y predicaciones para tu vida devocional diaria, todo en un solo lugar.',
       'footer.links': 'Sitios relacionados',
       'footer.contact': 'Contacto',
@@ -642,8 +632,6 @@
       'install.ios': "iPhone : Partager dans Safari (□↑) → « Sur l'écran d'accueil »",
       'install.button': 'Installer',
 
-      'support.coupang': "Soutenez l'Afrique en achetant sur Coupang",
-
       'footer.desc': 'Prière, louange, Bible et prédications pour votre vie de dévotion quotidienne, réunies en un seul lieu.',
       'footer.links': 'Sites associés',
       'footer.contact': 'Contact',
@@ -745,8 +733,6 @@
       'install.android': 'Android: menyu ya Chrome (⋮) → "Ongeza kwenye skrini ya kwanza"',
       'install.ios': 'iPhone: Shiriki kwenye Safari (□↑) → "Ongeza kwenye Skrini ya Nyumbani"',
       'install.button': 'Sakinisha sasa',
-
-      'support.coupang': 'Saidia Afrika kwa kununua kupitia Coupang',
 
       'footer.desc': 'Maombi, sifa, Biblia na mahubiri kwa maisha yako ya ibada ya kila siku — mahali pamoja.',
       'footer.links': 'Tovuti Zinazohusiana',

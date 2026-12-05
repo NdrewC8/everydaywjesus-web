@@ -19,6 +19,17 @@ const I18N = window.EWJ_I18N || {
 };
 const t = (k, v) => I18N.t(k, v);
 
+/* 관리자가 입력한 한국어 제목·설명·공지를 content-i18n.js 번역표로 바꾼다.
+   원문이 바뀌었거나 번역이 없으면 한국어 원문을 그대로 보여 준다. */
+const norm = x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim();
+const CONTENT = {};
+Object.entries(window.EWJ_CONTENT_I18N || {}).forEach(([ko, tr]) => { CONTENT[norm(ko)] = tr; });
+function tc(text) {
+  if (text == null || text === '' || I18N.lang === 'ko') return text;
+  const hit = CONTENT[norm(text)];
+  return (hit && hit[I18N.lang]) || text;
+}
+
 /* 기존 매매주 앱 주소. 홈페이지를 루트(/)에 두고 앱을 /app/ 으로 옮기면 여기만 바꾸면 된다. */
 const APP_URL = 'https://www.everydaywjesus.com/';
 
@@ -149,13 +160,13 @@ function renderNotices() {
     return `
       <details class="notice">
         <summary>
-          <span class="notice-title">${esc(it.title)}</span>
-          <span class="notice-date">${esc(it.date || '')}</span>
+          <span class="notice-title">${esc(tc(it.title))}</span>
+          <span class="notice-date">${esc(tc(it.date || ''))}</span>
         </summary>
         <div class="notice-body">
-          ${it.body ? `<p>${esc(it.body)}</p>` : ''}
+          ${it.body ? `<p>${esc(tc(it.body))}</p>` : ''}
           ${imgs.map(src => `<img src="${esc(safeImg(src))}" alt="" loading="lazy">`).join('')}
-          ${it.linkUrl ? `<a class="btn btn-line btn-sm" href="${esc(safeUrl(it.linkUrl))}" target="_blank" rel="noopener noreferrer">${esc(it.linkText || t('common.readMore'))} →</a>` : ''}
+          ${it.linkUrl ? `<a class="btn btn-line btn-sm" href="${esc(safeUrl(it.linkUrl))}" target="_blank" rel="noopener noreferrer">${esc(tc(it.linkText) || t('common.readMore'))} →</a>` : ''}
         </div>
       </details>`;
   }).join('');
@@ -166,21 +177,21 @@ function videoCard(it, key) {
   const thumb = it.thumb ? safeImg(it.thumb) : (v ? `https://img.youtube.com/vi/${v}/mqdefault.jpg` : '');
   const emb = embedUrl(it.url);
   const pid = !thumb ? getPid(it.url) : null;
-  const sub = it.sub && it.sub !== 'YouTube 재생목록' ? it.sub : t('common.playlist');
+  const sub = it.sub && it.sub !== 'YouTube 재생목록' ? tc(it.sub) : t('common.playlist');
+  const title = tc(it.title);
   return `
     <article class="vcard">
-      <button class="vthumb" type="button" data-embed="${esc(emb)}"${pid ? ` data-pid="${esc(pid)}"` : ''} aria-label="${esc(t('common.play'))}: ${esc(it.title)}">
+      <button class="vthumb" type="button" data-embed="${esc(emb)}"${pid ? ` data-pid="${esc(pid)}"` : ''} aria-label="${esc(t('common.play'))}: ${esc(title)}">
         ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
         <span class="vthumb-ph">${key === 'praise' ? '🎵' : key === 'bible' ? '📖' : key === 'prayer' ? '🙏' : '✝'}</span>
         <span class="vplay">▶</span>
       </button>
       <div class="vinfo">
-        <h3>${esc(it.title)}</h3>
+        <h3>${esc(title)}</h3>
         <p>${esc(sub)}</p>
       </div>
       <div class="vactions">
         <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer" class="yt">${esc(t('common.watchYT'))}</a>
-        ${key === 'books' && it.coupang ? `<a href="${esc(safeUrl(it.coupang))}" target="_blank" rel="noopener sponsored" class="buy">📗 Coupang</a>` : ''}
       </div>
     </article>`;
 }
@@ -189,7 +200,7 @@ function linkCard(it) {
   return `
     <a class="lcard" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">
       <span class="lcard-icon">${esc(it.icon || '🔗')}</span>
-      <span class="lcard-text"><b>${esc(it.title)}</b><small>${esc(it.sub || '')}</small></span>
+      <span class="lcard-text"><b>${esc(tc(it.title))}</b><small>${esc(tc(it.sub || ''))}</small></span>
       <span class="lcard-arrow">↗</span>
     </a>`;
 }

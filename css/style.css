@@ -129,8 +129,6 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
 .about-logo { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px; border: 1px solid var(--border); }
 .about-card h3 { font-family: var(--serif); color: var(--gold-light); font-size: 22px; margin-bottom: 10px; }
 .about-card p { color: #d4ccbb; font-size: 15px; }
-.coupang { display: block; margin-top: 20px; padding: 12px; border: 1px dashed var(--gold); border-radius: 10px; color: var(--gold-light); font-size: 14px; }
-.coupang:hover { background: var(--gold-dim); }
 
 /* 영상 카드 */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
