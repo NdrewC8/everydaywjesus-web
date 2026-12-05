@@ -4,7 +4,19 @@
  *    → 관리자는 지금처럼 기존 앱(관리자 모드)에서 올리면 홈페이지에도 반영된다.
  *  - 불러오기 실패 시 기본(SEED) 콘텐츠를 보여준다.
  * ────────────────────────────────────────────────────────────── */
-const I18N = window.EWJ_I18N;
+/* i18n.js 를 못 받았을 때도 화면이 멈추지 않도록 한국어 최소 대체본을 쓴다 */
+const KO_FALLBACK = {
+  'common.noNotice': '공지사항이 없습니다', 'common.empty': '등록된 항목이 없습니다', 'common.readMore': '자세히 보기',
+  'common.watchYT': 'YouTube에서 보기', 'common.play': '재생', 'common.playlist': 'YouTube 재생목록',
+  'common.copied': '링크가 복사되었습니다', 'branch.count': '{n}곳', 'branch.none': '검색 결과가 없습니다',
+  'branch.call': '전화', 'branch.map': '지도', 'lang.auto': '자동 (컴퓨터 설정)',
+  'meta.title': '매매주 · 매일 매일을 주님께', 'meta.desc': '매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다'
+};
+const I18N = window.EWJ_I18N || {
+  LANGS: [{ code: 'ko', name: '한국어' }], lang: 'ko', isManual: false,
+  t: (k, v) => { let s = KO_FALLBACK[k] || k; if (v) Object.keys(v).forEach(x => { s = s.replace('{' + x + '}', v[x]); }); return s; },
+  apply() {}, setLang() {}, systemLang: () => 'ko', onChange() {}
+};
 const t = (k, v) => I18N.t(k, v);
 
 /* 기존 매매주 앱 주소. 홈페이지를 루트(/)에 두고 앱을 /app/ 으로 옮기면 여기만 바꾸면 된다. */
@@ -83,6 +95,40 @@ function embedUrl(u) {
   if (p) return `https://www.youtube.com/embed/videoseries?list=${p}&autoplay=1`;
   return '';
 }
+/* 재생목록 주소만 있을 때: YouTube oEmbed 로 대표 영상 썸네일을 알아낸다 (브라우저에 7일 보관) */
+const THUMB_TTL = 7 * 24 * 3600 * 1000;
+const thumbMem = {};
+async function playlistThumb(pid) {
+  if (thumbMem[pid]) return thumbMem[pid];
+  const key = 'ewj_thumb_' + pid;
+  try {
+    const c = JSON.parse(localStorage.getItem(key) || 'null');
+    if (c && Date.now() - c.at < THUMB_TTL) return (thumbMem[pid] = c.url);
+  } catch {}
+  thumbMem[pid] = (async () => {
+    try {
+      const r = await withTimeout(fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/playlist?list=' + pid)}`), 8000);
+      if (!r.ok) return null;
+      const d = await r.json();
+      const m = (d.thumbnail_url || '').match(/\/vi\/([\w-]+)\//);
+      const url = m ? `https://img.youtube.com/vi/${m[1]}/mqdefault.jpg` : null;
+      if (url) { try { localStorage.setItem(key, JSON.stringify({ url, at: Date.now() })); } catch {} }
+      return url;
+    } catch { return null; }
+  })();
+  return thumbMem[pid];
+}
+function hydrateThumbs(root) {
+  root.querySelectorAll('.vthumb[data-pid]').forEach(async btn => {
+    const url = await playlistThumb(btn.dataset.pid);
+    if (!url || !btn.isConnected || btn.querySelector('img')) return;
+    const img = new Image();
+    img.alt = ''; img.loading = 'lazy'; img.src = url;
+    img.onerror = () => img.remove();
+    btn.prepend(img);
+  });
+}
+
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
 
 function toast(msg) {
@@ -119,10 +165,11 @@ function videoCard(it, key) {
   const v = getVid(it.url);
   const thumb = it.thumb ? safeImg(it.thumb) : (v ? `https://img.youtube.com/vi/${v}/mqdefault.jpg` : '');
   const emb = embedUrl(it.url);
+  const pid = !thumb ? getPid(it.url) : null;
   const sub = it.sub && it.sub !== 'YouTube 재생목록' ? it.sub : t('common.playlist');
   return `
     <article class="vcard">
-      <button class="vthumb" type="button" data-embed="${esc(emb)}" aria-label="${esc(t('common.play'))}: ${esc(it.title)}">
+      <button class="vthumb" type="button" data-embed="${esc(emb)}"${pid ? ` data-pid="${esc(pid)}"` : ''} aria-label="${esc(t('common.play'))}: ${esc(it.title)}">
         ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
         <span class="vthumb-ph">${key === 'praise' ? '🎵' : key === 'bible' ? '📖' : key === 'prayer' ? '🙏' : '✝'}</span>
         <span class="vplay">▶</span>
@@ -157,6 +204,7 @@ function renderList(key) {
     const asLink = key === 'links' || isChannel(it.url) || !isYT(it.url);
     return asLink ? linkCard(it) : videoCard(it, key);
   }).join('');
+  hydrateThumbs(el);
 }
 
 function renderBranches() {
@@ -300,6 +348,7 @@ function bindEvents() {
 }
 
 /* ── 시작 ── */
+window.__EWJ_APP_READY = true;
 I18N.apply();
 buildLangSelect();
 updateContentNote();

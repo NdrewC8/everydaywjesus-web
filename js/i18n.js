@@ -849,4 +849,8 @@
 
   // <html lang> 을 최대한 빨리 맞춰 깜빡임을 줄인다
   document.documentElement.lang = current;
+
+  // app.js 를 못 받아도 메뉴·문구는 번역되도록 스스로 한 번 적용한다
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply(); });
+  else apply();
 })();
