@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>매매주 · 매일 매일을 주님께</title>
+  <meta name="description" content="매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다" />
+  <meta property="og:title" content="매매주 · Everyday with Jesus" />
+  <meta property="og:description" content="매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다" />
+  <meta property="og:image" content="img/logo.jpg" />
+  <meta name="theme-color" content="#0D0B08" />
+  <link rel="icon" href="img/logo.jpg" />
+  <link rel="apple-touch-icon" href="img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- 언어 감지는 본문보다 먼저 -->
+  <script src="js/i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ───────── 상단 유틸리티 바 (사랑하는교회의 ENGLISH/JAPAN 줄 자리) ───────── -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <nav class="topbar-links">
+      <a href="https://www.belovedc.com" target="_blank" rel="noopener" data-i18n="nav.church.official">사랑하는교회 홈페이지</a>
+      <a href="https://cafe.daum.net/Bigchurch" target="_blank" rel="noopener">Daum Cafe</a>
+      <a href="https://www.youtube.com/@belovedch" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <div class="lang">
+      <span class="lang-globe" aria-hidden="true">🌐</span>
+      <label class="sr" for="langSelect" data-i18n="lang.label">언어</label>
+      <select id="langSelect" class="lang-select"></select>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── 헤더 + 드롭다운 메뉴 ───────── -->
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="home">
+      <img src="img/logo.jpg" alt="" width="44" height="44" />
+      <span class="logo-text">
+        <strong data-i18n="brand.name">매매주</strong>
+        <small>EVERYDAY WITH JESUS</small>
+      </span>
+    </a>
+
+    <nav class="gnb" id="gnb" aria-label="main">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a href="#about" class="gnb-link" data-i18n="nav.about">매매주 소개</a>
+          <ul class="sub">
+            <li><a href="#about" data-i18n="nav.about.intro">매매주는?</a></li>
+            <li><a href="#install" data-i18n="nav.about.install">앱 설치</a></li>
+            <li><a href="https://www.everydaywjesus.com/" class="js-app-link" target="_blank" rel="noopener" data-i18n="nav.about.app">매매주 앱 열기</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a href="#sermon" class="gnb-link" data-i18n="nav.word">말씀</a>
+          <ul class="sub">
+            <li><a href="#sermon" data-i18n="nav.word.sermon">설교</a></li>
+            <li><a href="#books" data-i18n="nav.word.books">저서별 설교</a></li>
+            <li><a href="#devotion" data-tab="bible" data-i18n="nav.word.bible">성경</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a href="#healing" class="gnb-link" data-i18n="nav.healing">치유</a>
+          <ul class="sub">
+            <li><a href="#healing" data-i18n="nav.healing.videos">치유 영상</a></li>
+            <li><a href="#healfind" data-i18n="nav.healing.find">치유간증 찾기</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a href="#devotion" class="gnb-link" data-i18n="nav.devotion">경건생활</a>
+          <ul class="sub">
+            <li><a href="#devotion" data-tab="prayer" data-i18n="nav.devotion.prayer">기도</a></li>
+            <li><a href="#devotion" data-tab="praise" data-i18n="nav.devotion.praise">찬양</a></li>
+            <li><a href="#devotion" data-tab="bible" data-i18n="nav.word.bible">성경</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a href="#branch" class="gnb-link" data-i18n="nav.church">교회</a>
+          <ul class="sub">
+            <li><a href="#branch" data-i18n="nav.church.branch">지교회 찾기</a></li>
+            <li><a href="#links" data-i18n="nav.church.links">바로가기</a></li>
+            <li><a href="#truth" data-i18n="nav.church.truth">진실의 방</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a href="#notice" class="gnb-link" data-i18n="nav.notice">공지</a>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="gnb" data-i18n-aria="nav.menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ───────── 히어로 ───────── -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow" data-i18n="hero.eyebrow">EVERYDAY WITH JESUS</p>
+      <h1 class="hero-title" data-i18n="hero.title">매일 매일을 주님께</h1>
+      <p class="hero-desc" data-i18n="hero.desc">기도, 찬양, 성경, 설교를 한 곳에서.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#sermon" data-i18n="hero.cta.sermon">오늘의 설교 듣기</a>
+        <a class="btn btn-line" href="#devotion" data-tab="prayer" data-i18n="hero.cta.prayer">함께 기도하기</a>
+      </div>
+      <blockquote class="verse">
+        <p data-i18n="hero.verse">예수 그리스도는 어제나 오늘이나 영원토록 동일하시니라</p>
+        <cite data-i18n="hero.verseRef">히브리서 13:8</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ───────── 퀵링크 (사랑하는교회 mLink 아이콘 줄) ───────── -->
+  <section class="quick">
+    <div class="wrap quick-grid">
+      <a class="quick-item" href="#devotion" data-tab="prayer"><span class="qi">🙏</span><span data-i18n="quick.prayer">매일 기도</span></a>
+      <a class="quick-item" href="#devotion" data-tab="praise"><span class="qi">🎵</span><span data-i18n="quick.praise">찬양</span></a>
+      <a class="quick-item" href="#devotion" data-tab="bible"><span class="qi">📖</span><span data-i18n="quick.bible">성경 통독</span></a>
+      <a class="quick-item" href="#healfind"><span class="qi">🔍</span><span data-i18n="quick.healfind">치유간증 찾기</span></a>
+      <a class="quick-item" href="#branch"><span class="qi">⛪</span><span data-i18n="quick.branch">지교회 찾기</span></a>
+      <a class="quick-item" href="#install"><span class="qi">📲</span><span data-i18n="quick.install">앱 설치</span></a>
+    </div>
+  </section>
+
+  <p class="wrap content-note" id="contentNote" hidden data-i18n="lang.contentNote"></p>
+
+  <!-- ───────── 공지 + 소개 ───────── -->
+  <section class="sec" id="notice">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <h2 data-i18n="sec.notice">공지사항</h2>
+          <p data-i18n="sec.notice.sub">매매주의 새로운 소식</p>
+        </div>
+        <div id="list-notices" class="notice-list"><p class="muted" data-i18n="common.loading">불러오는 중...</p></div>
+      </div>
+      <aside class="about-card" id="about">
+        <img src="img/logo.jpg" alt="" class="about-logo" width="72" height="72" />
+        <h3 data-i18n="sec.about">매매주는?</h3>
+        <p data-i18n="sec.about.body"></p>
+        <a class="coupang" href="https://influencers.coupang.com/s/kingofsallim" target="_blank" rel="noopener sponsored">
+          🌍 <span data-i18n="support.coupang">쿠팡쇼핑으로 아프리카 후원하기</span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ───────── 설교 ───────── -->
+  <section class="sec sec-dark" id="sermon">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.sermon">설교</h2>
+        <p data-i18n="sec.sermon.sub">살아 있는 말씀으로 하루를 채우세요</p>
+      </div>
+      <div class="card-grid" id="list-sermon"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="books">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.books">저서별 설교</h2>
+        <p data-i18n="sec.books.sub">책으로 만나는 말씀</p>
+      </div>
+      <div class="card-grid" id="list-books"></div>
+    </div>
+  </section>
+
+  <!-- ───────── 치유 ───────── -->
+  <section class="sec sec-dark" id="healing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.healing">치유</h2>
+        <p data-i18n="sec.healing.sub">하나님이 일으키신 치유와 간증</p>
+      </div>
+      <div class="card-grid" id="list-healing"></div>
+
+      <div class="healfind" id="healfind">
+        <h3 data-i18n="nav.healing.find">치유간증 찾기</h3>
+        <p class="muted" data-i18n="healfind.desc"></p>
+        <div class="hf-grid">
+          <a class="hf-btn js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener"><span>♿</span><b data-i18n="healfind.disability">장애별 치유간증</b></a>
+          <a class="hf-btn js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener"><span>🩺</span><b data-i18n="healfind.condition">질환별 치유간증</b></a>
+          <a class="hf-btn js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener"><span>💊</span><b data-i18n="healfind.disease">질병별 치유간증</b></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 경건생활 (기도/찬양/성경 탭) ───────── -->
+  <section class="sec" id="devotion">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.devotion">경건생활</h2>
+        <p data-i18n="sec.devotion.sub">기도 · 찬양 · 성경</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-pane="prayer"><span>🙏</span> <span data-i18n="nav.devotion.prayer">기도</span></button>
+        <button class="tab" role="tab" data-pane="praise"><span>🎵</span> <span data-i18n="nav.devotion.praise">찬양</span></button>
+        <button class="tab" role="tab" data-pane="bible"><span>📖</span> <span data-i18n="nav.word.bible">성경</span></button>
+      </div>
+      <div class="pane active card-grid" id="list-prayer" data-pane="prayer"></div>
+      <div class="pane card-grid" id="list-praise" data-pane="praise"></div>
+      <div class="pane card-grid" id="list-bible" data-pane="bible"></div>
+    </div>
+  </section>
+
+  <!-- ───────── 지교회 ───────── -->
+  <section class="sec sec-dark" id="branch">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.branch">지교회 찾기</h2>
+        <p data-i18n="sec.branch.sub">가까운 사랑하는교회를 찾아보세요</p>
+      </div>
+      <div class="branch-tools">
+        <input type="search" id="branchSearch" class="search" data-i18n-placeholder="branch.search" />
+        <span class="muted" id="branchCount"></span>
+      </div>
+      <div class="branch-grid" id="list-branch"></div>
+    </div>
+  </section>
+
+  <!-- ───────── 바로가기 + 진실의 방 ───────── -->
+  <section class="sec" id="links">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.links">바로가기</h2>
+        <p data-i18n="sec.links.sub">함께 보면 좋은 곳</p>
+      </div>
+      <div class="link-grid" id="list-links"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="truth">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.truth">진실의 방</h2>
+        <p data-i18n="sec.truth.sub">듣는 귀가 필요한 분께</p>
+      </div>
+      <div class="card-grid" id="list-truth"></div>
+    </div>
+  </section>
+
+  <!-- ───────── 앱 설치 ───────── -->
+  <section class="sec" id="install">
+    <div class="wrap install">
+      <div>
+        <h2 data-i18n="install.title">앱처럼 설치하기</h2>
+        <ul class="install-steps">
+          <li data-i18n="install.android"></li>
+          <li data-i18n="install.ios"></li>
+        </ul>
+      </div>
+      <div class="install-actions">
+        <button class="btn btn-gold" id="installBtn" hidden data-i18n="install.button">지금 설치</button>
+        <a class="btn btn-line js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener" data-i18n="nav.about.app">매매주 앱 열기</a>
+        <button class="btn btn-line" id="shareBtn" data-i18n="common.share">공유하기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ───────── 푸터 ───────── -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <img src="img/logo.jpg" alt="" width="48" height="48" />
+      <div>
+        <strong data-i18n="brand.name">매매주</strong>
+        <p data-i18n="footer.desc"></p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.links">관련 사이트</h4>
+      <a href="https://www.belovedc.com" target="_blank" rel="noopener" data-i18n="nav.church.official">사랑하는교회 홈페이지</a>
+      <a href="https://cafe.daum.net/Bigchurch" target="_blank" rel="noopener">Daum Cafe</a>
+      <a href="https://www.youtube.com/@belovedch" target="_blank" rel="noopener">YouTube @belovedch</a>
+      <a href="https://www.youtube.com/@healing_n_testimony" target="_blank" rel="noopener">YouTube @healing_n_testimony</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="nav.menu">전체메뉴</h4>
+      <a href="#sermon" data-i18n="nav.word.sermon">설교</a>
+      <a href="#healing" data-i18n="nav.healing">치유</a>
+      <a href="#devotion" data-i18n="nav.devotion">경건생활</a>
+      <a href="#branch" data-i18n="nav.church.branch">지교회 찾기</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span data-i18n="footer.copy">© Everyday with Jesus · everydaywjesus.com</span>
+    <a class="js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener" data-i18n="footer.admin">관리자</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/branches.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+/* ──────────────────────────────────────────────────────────────
+ * 매매주 홈페이지 — 화면 동작
+ *  - 기존 매매주 앱과 같은 Firestore(ewj_* 컬렉션)를 "읽기 전용"으로 불러온다.
+ *    → 관리자는 지금처럼 기존 앱(관리자 모드)에서 올리면 홈페이지에도 반영된다.
+ *  - 불러오기 실패 시 기본(SEED) 콘텐츠를 보여준다.
+ * ────────────────────────────────────────────────────────────── */
+const I18N = window.EWJ_I18N;
+const t = (k, v) => I18N.t(k, v);
+
+/* 기존 매매주 앱 주소. 홈페이지를 루트(/)에 두고 앱을 /app/ 으로 옮기면 여기만 바꾸면 된다. */
+const APP_URL = 'https://www.everydaywjesus.com/';
+
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBwbzl-zkuv1cH5c3Lu6ucrnYQuoJ97c8Q',
+  authDomain: 'church-biz.firebaseapp.com',
+  projectId: 'church-biz',
+  storageBucket: 'church-biz.firebasestorage.app',
+  messagingSenderId: '913903248333',
+  appId: '1:913903248333:web:92e694cbf45c5358221a84'
+};
+const COL = k => 'ewj_' + k;
+const KEYS = ['notices', 'sermon', 'books', 'healing', 'prayer', 'praise', 'bible', 'links', 'truth'];
+
+/* 기존 앱과 동일한 기본 콘텐츠 */
+const SEED = {
+  notices: [],
+  prayer: [
+    { title: '매일 기도 플레이리스트', url: 'https://www.youtube.com/playlist?list=PLNFQy-3DVkT-CsYiuJi_roaTSGO6ds4y1', sub: 'YouTube 재생목록' },
+    { title: '기도할 때 듣는 찬양', url: 'https://youtube.com/playlist?list=PLkwxjHscKmIlCRcXpqmussbtEIbYDNaiL', sub: 'YouTube 재생목록' }
+  ],
+  praise: [
+    { title: '주일 찬양 재생목록', url: 'https://www.youtube.com/playlist?list=PLs-cSqzK9QvUCVWP5B8o4kX62Ze6YhAYx', sub: 'YouTube 재생목록' }
+  ],
+  bible: [
+    { title: '구약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlrRNkDvp1Yj2vWH4SEpUyO', sub: 'YouTube 재생목록' },
+    { title: '신약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlWy8N59dtWS8WGY-xj_YX9', sub: 'YouTube 재생목록' }
+  ],
+  sermon: [],
+  books: [],
+  healing: [
+    { title: '치유 간증 쇼츠', url: 'https://youtube.com/playlist?list=PLNFQy-3DVkT9_Q6XJyDz7w4fXV9O-z98-', sub: 'YouTube 재생목록' },
+    { title: '질병명으로 간증 찾기', icon: '🔍', url: 'https://www.youtube.com/@healing_n_testimony', sub: 'YouTube 채널' }
+  ],
+  links: [
+    { title: '사랑하는교회 홈페이지', icon: '🏠', url: 'https://www.belovedc.com', sub: 'www.belovedc.com' },
+    { title: '사랑하는교회 다음카페', icon: '☕', url: 'https://cafe.daum.net/Bigchurch', sub: 'cafe.daum.net/Bigchurch' },
+    { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' },
+    { title: 'MP3 자료실', icon: '🎧', url: 'https://holyvirus1225.wixsite.com/belovedc', sub: 'holyvirus1225.wixsite.com' }
+  ],
+  truth: [
+    { title: '듣는 귀가 필요한 분께', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmInX9yzNHQZgleuyUDG-Gp9r', sub: 'YouTube 재생목록' }
+  ]
+};
+/* 섹션이 비어 있을 때 보여 줄 기본 채널 링크 */
+const EMPTY_FALLBACK = {
+  sermon: { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' },
+  books: { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' }
+};
+
+const cache = {};
+KEYS.forEach(k => { cache[k] = (SEED[k] || []).map((it, i) => ({ ...it, id: `seed-${k}-${i}` })); });
+
+/* ── 유틸 ── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+function safeUrl(v, protocols = ['https:']) {
+  try { const u = new URL(String(v || '').trim(), location.href); return protocols.includes(u.protocol) ? u.href : '#'; } catch { return '#'; }
+}
+function safeImg(v) {
+  const raw = String(v || '');
+  if (/^data:image\/(?:png|jpe?g|gif|webp);base64,/i.test(raw)) return raw;
+  return safeUrl(raw);
+}
+const getVid = u => (u && (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{6,})/) || [])[1]) || null;
+const getPid = u => (u && (u.match(/[?&]list=([\w-]{6,})/) || [])[1]) || null;
+const isYT = u => !!u && /youtube\.com|youtu\.be/.test(u);
+const isChannel = u => !!u && /\/@|\/channel\//.test(u);
+function embedUrl(u) {
+  const v = getVid(u), p = getPid(u);
+  if (v && p) return `https://www.youtube.com/embed/${v}?list=${p}&autoplay=1`;
+  if (v) return `https://www.youtube.com/embed/${v}?autoplay=1`;
+  if (p) return `https://www.youtube.com/embed/videoseries?list=${p}&autoplay=1`;
+  return '';
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ── 렌더링 ── */
+function renderNotices() {
+  const el = $('#list-notices');
+  const items = [...(cache.notices || [])].reverse().slice(0, 6);
+  if (!items.length) { el.innerHTML = `<p class="muted">${esc(t('common.noNotice'))}</p>`; return; }
+  el.innerHTML = items.map(it => {
+    const imgs = it.images?.length ? it.images : (it.imageUrl ? [it.imageUrl] : []);
+    return `
+      <details class="notice">
+        <summary>
+          <span class="notice-title">${esc(it.title)}</span>
+          <span class="notice-date">${esc(it.date || '')}</span>
+        </summary>
+        <div class="notice-body">
+          ${it.body ? `<p>${esc(it.body)}</p>` : ''}
+          ${imgs.map(src => `<img src="${esc(safeImg(src))}" alt="" loading="lazy">`).join('')}
+          ${it.linkUrl ? `<a class="btn btn-line btn-sm" href="${esc(safeUrl(it.linkUrl))}" target="_blank" rel="noopener noreferrer">${esc(it.linkText || t('common.readMore'))} →</a>` : ''}
+        </div>
+      </details>`;
+  }).join('');
+}
+
+function videoCard(it, key) {
+  const v = getVid(it.url);
+  const thumb = it.thumb ? safeImg(it.thumb) : (v ? `https://img.youtube.com/vi/${v}/mqdefault.jpg` : '');
+  const emb = embedUrl(it.url);
+  const sub = it.sub && it.sub !== 'YouTube 재생목록' ? it.sub : t('common.playlist');
+  return `
+    <article class="vcard">
+      <button class="vthumb" type="button" data-embed="${esc(emb)}" aria-label="${esc(t('common.play'))}: ${esc(it.title)}">
+        ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+        <span class="vthumb-ph">${key === 'praise' ? '🎵' : key === 'bible' ? '📖' : key === 'prayer' ? '🙏' : '✝'}</span>
+        <span class="vplay">▶</span>
+      </button>
+      <div class="vinfo">
+        <h3>${esc(it.title)}</h3>
+        <p>${esc(sub)}</p>
+      </div>
+      <div class="vactions">
+        <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer" class="yt">${esc(t('common.watchYT'))}</a>
+        ${key === 'books' && it.coupang ? `<a href="${esc(safeUrl(it.coupang))}" target="_blank" rel="noopener sponsored" class="buy">📗 Coupang</a>` : ''}
+      </div>
+    </article>`;
+}
+
+function linkCard(it) {
+  return `
+    <a class="lcard" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">
+      <span class="lcard-icon">${esc(it.icon || '🔗')}</span>
+      <span class="lcard-text"><b>${esc(it.title)}</b><small>${esc(it.sub || '')}</small></span>
+      <span class="lcard-arrow">↗</span>
+    </a>`;
+}
+
+function renderList(key) {
+  const el = document.getElementById('list-' + key);
+  if (!el) return;
+  let items = cache[key] || [];
+  if (!items.length && EMPTY_FALLBACK[key]) items = [EMPTY_FALLBACK[key]];
+  if (!items.length) { el.innerHTML = `<p class="muted">${esc(t('common.empty'))}</p>`; return; }
+  el.innerHTML = items.map(it => {
+    const asLink = key === 'links' || isChannel(it.url) || !isYT(it.url);
+    return asLink ? linkCard(it) : videoCard(it, key);
+  }).join('');
+}
+
+function renderBranches() {
+  const all = window.EWJ_BRANCHES || [];
+  const q = ($('#branchSearch').value || '').trim();
+  const list = q ? all.filter(b => [b.name, b.addr, b.note].some(s => (s || '').includes(q))) : all;
+  $('#branchCount').textContent = t('branch.count', { n: list.length });
+  const el = $('#list-branch');
+  if (!list.length) { el.innerHTML = `<p class="muted">${esc(t('branch.none'))}</p>`; return; }
+  el.innerHTML = list.map(b => `
+    <div class="bcard">
+      <h3>⛪ ${esc(b.name)}</h3>
+      <p class="baddr">${esc(b.addr)}</p>
+      ${b.note ? `<p class="bnote">${esc(b.note)}</p>` : ''}
+      <div class="bactions">
+        ${b.tel ? `<a href="tel:${esc(b.tel.replace(/[^\d+]/g, ''))}">📞 ${esc(t('branch.call'))}</a>` : ''}
+        ${b.map ? `<a href="${esc(safeUrl(b.map))}" target="_blank" rel="noopener noreferrer">🗺️ ${esc(t('branch.map'))}</a>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+function renderAll() {
+  renderNotices();
+  ['sermon', 'books', 'healing', 'prayer', 'praise', 'bible', 'links', 'truth'].forEach(renderList);
+  renderBranches();
+}
+
+/* ── 언어 선택 ── */
+function buildLangSelect() {
+  const sel = $('#langSelect');
+  const sys = I18N.systemLang();
+  const sysName = (I18N.LANGS.find(l => l.code === sys) || {}).name || sys;
+  sel.innerHTML =
+    `<option value="auto">${esc(t('lang.auto'))} · ${esc(sysName)}</option>` +
+    I18N.LANGS.map(l => `<option value="${l.code}">${esc(l.name)}</option>`).join('');
+  sel.value = (I18N.isManual || I18N.lang !== sys) ? I18N.lang : 'auto';
+}
+
+function updateContentNote() {
+  $('#contentNote').hidden = I18N.lang === 'ko';
+}
+
+/* ── Firestore (읽기 전용) ── */
+async function loadRemote() {
+  try {
+    const [{ initializeApp }, { getFirestore, collection, getDocs }] = await withTimeout(Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js')
+    ]), 8000);
+    const db = getFirestore(initializeApp(FIREBASE_CONFIG));
+    await Promise.allSettled(KEYS.map(async key => {
+      const snap = await withTimeout(getDocs(collection(db, COL(key))), 8000);
+      const items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0));
+      if (items.length) cache[key] = items;
+    }));
+  } catch (e) {
+    console.warn('원격 콘텐츠를 불러오지 못해 기본 콘텐츠를 표시합니다.', e);
+  }
+  renderAll();
+}
+
+/* ── 상호작용 ── */
+function openTab(name) {
+  $$('#devotion .tab').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+  $$('#devotion .pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+}
+
+function bindEvents() {
+  // 영상 썸네일 → 그 자리에서 재생
+  document.addEventListener('click', e => {
+    const th = e.target.closest('.vthumb');
+    if (th && th.dataset.embed) {
+      const f = document.createElement('iframe');
+      f.src = th.dataset.embed;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.title = th.getAttribute('aria-label') || 'video';
+      th.replaceWith(Object.assign(document.createElement('div'), { className: 'vframe' }));
+      e.target.closest('.vcard').querySelector('.vframe').appendChild(f);
+      return;
+    }
+    // data-tab 링크 → 경건생활 탭 전환
+    const tl = e.target.closest('[data-tab]');
+    if (tl) openTab(tl.dataset.tab);
+    // 모바일 메뉴: 링크를 누르면 닫기
+    const navA = e.target.closest('.gnb a');
+    const isParent = navA && navA.classList.contains('gnb-link') && navA.nextElementSibling;
+    if (navA && !isParent && document.body.classList.contains('menu-open')) toggleMenu(false);
+  });
+
+  $$('#devotion .tab').forEach(b => b.addEventListener('click', () => openTab(b.dataset.pane)));
+
+  $('#branchSearch').addEventListener('input', renderBranches);
+
+  $('#langSelect').addEventListener('change', e => {
+    I18N.setLang(e.target.value === 'auto' ? null : e.target.value);
+  });
+
+  // 모바일 햄버거
+  const burger = $('#burger');
+  function toggleMenu(force) {
+    const open = force ?? !document.body.classList.contains('menu-open');
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', () => toggleMenu());
+  // 모바일에서 대메뉴를 누르면 하위메뉴 펼치기
+  $$('.gnb-item').forEach(li => {
+    const link = li.querySelector('.gnb-link');
+    if (!li.querySelector('.sub')) return;
+    link.addEventListener('click', e => {
+      if (window.matchMedia('(max-width: 900px)').matches) { e.preventDefault(); li.classList.toggle('open'); }
+    });
+  });
+
+  // 스크롤 시 헤더 그림자
+  const header = $('#header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+  // 공유
+  $('#shareBtn').addEventListener('click', async () => {
+    const data = { title: t('meta.title'), text: t('meta.desc'), url: location.origin + location.pathname };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); toast(t('common.copied')); }
+    } catch { /* 사용자가 취소 */ }
+  });
+
+  // PWA 설치 버튼(지원 브라우저에서만 노출)
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
+  $('#installBtn').addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice.catch(() => {});
+    deferred = null; $('#installBtn').hidden = true;
+  });
+
+  // 기존 앱 주소 일괄 적용
+  $$('.js-app-link').forEach(a => { a.href = APP_URL; });
+}
+
+/* ── 시작 ── */
+I18N.apply();
+buildLangSelect();
+updateContentNote();
+bindEvents();
+renderAll();
+I18N.onChange(() => { buildLangSelect(); updateContentNote(); renderAll(); });
+loadRemote();
