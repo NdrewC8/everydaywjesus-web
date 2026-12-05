@@ -187,11 +187,14 @@
       <div class="healfind" id="healfind">
         <h3 data-i18n="nav.healing.find">치유간증 찾기</h3>
         <p class="muted" data-i18n="healfind.desc">장애·질환·질병별로 치유간증 영상을 모아 보실 수 있어요.</p>
-        <div class="hf-grid">
-          <a class="hf-btn js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener"><span>♿</span><b data-i18n="healfind.disability">장애별 치유간증</b></a>
-          <a class="hf-btn js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener"><span>🩺</span><b data-i18n="healfind.condition">질환별 치유간증</b></a>
-          <a class="hf-btn js-app-link" href="https://www.everydaywjesus.com/" target="_blank" rel="noopener"><span>💊</span><b data-i18n="healfind.disease">질병별 치유간증</b></a>
+        <div class="hf-seg" role="tablist">
+          <button type="button" role="tab" data-mode="disability"><span>♿</span><b data-i18n="healfind.disability">장애별 치유간증</b></button>
+          <button type="button" role="tab" data-mode="condition"><span>🩺</span><b data-i18n="healfind.condition">질환별 치유간증</b></button>
+          <button type="button" role="tab" data-mode="disease"><span>💊</span><b data-i18n="healfind.disease">질병별 치유간증</b></button>
         </div>
+        <div class="hf-path" id="hfPath"></div>
+        <div class="hf-player" id="hfPlayer" hidden></div>
+        <div id="hfBody"></div>
       </div>
     </div>
   </section>
@@ -304,6 +307,7 @@
 
 <script src="js/branches.js"></script>
 <script src="js/content-i18n.js"></script>
+<script src="js/widgets.js"></script>
 <script type="module" src="js/app.js"></script>
 <script>
 /* 안전장치: 스크립트 일부를 못 받아 화면이 "불러오는 중"에 멈추면 기존 앱 안내로 바꾼다 */

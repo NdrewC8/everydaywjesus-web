@@ -1,0 +1,235 @@
+/* ──────────────────────────────────────────────────────────────
+ * 매매주 챗봇 + 치유간증 찾기
+ *  기존 매매주 앱(www.everydaywjesus.com)과 같은 서버(ssbi.kr/mmj)를 씁니다.
+ *  화면 문구는 i18n.js 로 번역되고, 서버가 주는 답변·질병명은 한국어 그대로입니다.
+ * ────────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var API = 'https://ssbi.kr/mmj/api';
+  var APP_URL = 'https://www.everydaywjesus.com/';
+  var I18N = window.EWJ_I18N || { t: function (k) { return k; }, lang: 'ko', onChange: function () {} };
+  function t(k, v) {
+    var s = I18N.t(k);
+    if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); });
+    return s;
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function getJSON(url, opt) {
+    return fetch(url, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  /* ═════════════ 챗봇 ═════════════ */
+  function initChat() {
+    var fab = el('button'); fab.id = 'chatFab'; fab.type = 'button';
+    var panel = el('div'); panel.id = 'chatPanel'; panel.setAttribute('role', 'dialog');
+    panel.innerHTML =
+      '<div class="chat-head"><span id="chatTitle"></span><button type="button" id="chatClose">✕</button></div>' +
+      '<div id="chatLog"></div><div class="chat-menu" id="chatMenu"></div>' +
+      '<form class="chat-in" id="chatForm"><input id="chatInput" maxlength="200" autocomplete="off"><button type="submit" id="chatSend"></button></form>';
+    document.body.appendChild(fab); document.body.appendChild(panel);
+    var log = panel.querySelector('#chatLog'), form = panel.querySelector('#chatForm'),
+        input = panel.querySelector('#chatInput'), menu = panel.querySelector('#chatMenu');
+
+    // 버튼 글자는 번역하되, 서버에 보내는 질문은 서버가 알아듣는 한국어 그대로
+    var MENU = [['chat.menu.sasamo', '사사모 일정 알려주세요'], ['chat.menu.tuesday', '다음 화요치유사역 일정 알려주세요'], ['chat.menu.branch', '지교회 위치와 연락처 알려주세요']];
+    var busy = false, greeted = false, fabAlert = false;
+
+    function labels() {
+      panel.setAttribute('aria-label', t('chat.title'));
+      panel.querySelector('#chatTitle').textContent = t('chat.title');
+      panel.querySelector('#chatClose').setAttribute('aria-label', t('nav.close'));
+      input.placeholder = t('chat.placeholder');
+      panel.querySelector('#chatSend').textContent = t('chat.send');
+      menu.innerHTML = '';
+      MENU.forEach(function (m) {
+        var b = el('button', null, t(m[0])); b.type = 'button';
+        b.onclick = function () { run(m[1], t(m[0])); };
+        menu.appendChild(b);
+      });
+      setFab();
+    }
+    function linkLabel(u) {
+      if (/[?&]query=/.test(u)) return t('chat.linkOpen');
+      if (/youtube\.com\/playlist/.test(u)) return t('chat.linkPlaylist');
+      return u.length > 40 ? u.slice(0, 38) + '…' : u;
+    }
+    function add(text, who) {
+      var d = el('div', 'cm ' + who);
+      String(text).split(/(https?:\/\/[^\s)]+)/).forEach(function (part) {
+        if (/^https?:\/\//.test(part)) {
+          var a = el('a', null, linkLabel(part)); a.href = part; a.target = '_blank'; a.rel = 'noopener';
+          d.appendChild(a);
+        } else d.appendChild(document.createTextNode(part));
+      });
+      log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    }
+    var TK = 'mmj_tickets';
+    function tickets() { try { return (JSON.parse(localStorage.getItem(TK) || '[]') || []).filter(function (x) { return Date.now() - x.ts < 6048e5; }); } catch (e) { return []; } }
+    function setTickets(a) { try { localStorage.setItem(TK, JSON.stringify(a)); } catch (e) {} }
+    function greet() {
+      if (greeted) return; greeted = true;
+      var note = I18N.lang !== 'ko' ? '\n' + t('chat.koNote') : '';
+      add(t('chat.greet') + note, 'bot');
+    }
+    function setFab() {
+      var o = panel.classList.contains('open');
+      fab.textContent = o ? t('chat.fabClose') : (fabAlert ? t('chat.fabAlert') : t('chat.fab'));
+      fab.setAttribute('aria-label', t('chat.title'));
+    }
+    function offerFollow(q) {
+      var row = el('div', 'cm-act');
+      [[t('chat.followYes'), function () { row.remove(); follow(q); }], [t('chat.followNo'), function () { row.remove(); }]].forEach(function (x) {
+        var b = el('button', null, x[0]); b.type = 'button'; b.onclick = x[1]; row.appendChild(b);
+      });
+      log.appendChild(row); log.scrollTop = log.scrollHeight;
+    }
+    function follow(q) {
+      add(t('chat.followYes'), 'me'); var w = add(t('chat.sending'), 'bot');
+      getJSON(API + '/later', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q }) })
+        .then(function (j) {
+          w.remove();
+          if (j.status === 'answered') { add(t('chat.already') + '\n' + j.answer, 'bot'); return; }
+          if (j.status === 'closed') { add(t('chat.closed'), 'bot'); return; }
+          if (j.status !== 'pending') { add(j.message || t('chat.notAccepted'), 'bot'); return; }
+          var a = tickets().filter(function (x) { return x.id !== j.id; }); a.push({ id: j.id, q: q, ts: Date.now() }); setTickets(a);
+          add(t('chat.queued'), 'bot');
+        }).catch(function () { w.textContent = t('chat.offline'); });
+    }
+    function checkTickets() {
+      tickets().forEach(function (tk) {
+        getJSON(API + '/answer?id=' + encodeURIComponent(tk.id)).then(function (j) {
+          if (j.status !== 'answered' && j.status !== 'closed') return;
+          setTickets(tickets().filter(function (x) { return x.id !== tk.id; }));
+          greet();
+          add(j.status === 'answered' ? t('chat.answerFor', { q: tk.q }) + '\n' + j.answer : t('chat.closedFor', { q: tk.q }), 'bot');
+          if (!panel.classList.contains('open')) { fabAlert = true; setFab(); }
+        }).catch(function () {});
+      });
+    }
+    function run(q, label) {
+      if (busy) return;
+      add(label || q, 'me'); busy = true; var w = add(t('chat.thinking'), 'bot');
+      getJSON(API + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q }) })
+        .then(function (j) { w.remove(); add(j.answer || t('chat.noAnswer'), 'bot'); if (j.followup) offerFollow(q); })
+        .catch(function () { w.textContent = t('chat.offline'); })
+        .then(function () { busy = false; });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); if (q.length < 2) return; input.value = ''; run(q); });
+    function toggle(open) {
+      panel.classList.toggle('open', open);
+      if (open) { fabAlert = false; greet(); checkTickets(); setTimeout(function () { input.focus(); }, 50); }
+      setFab();
+    }
+    fab.onclick = function () { toggle(!panel.classList.contains('open')); };
+    panel.querySelector('#chatClose').onclick = function () { toggle(false); };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
+    labels();
+    I18N.onChange(labels);
+    if (tickets().length) { setTimeout(checkTickets, 2500); setInterval(checkTickets, 60000); }
+  }
+
+  /* ═════════════ 치유간증 찾기 ═════════════ */
+  function initHealfind() {
+    var sec = document.getElementById('healfind');
+    if (!sec) return;
+    var segBtns = sec.querySelectorAll('.hf-seg button'), path = sec.querySelector('#hfPath'),
+        body = sec.querySelector('#hfBody'), player = sec.querySelector('#hfPlayer');
+    var data = null, mode = null, cho = null, query = '', loading = false, failed = false;
+    var LABEL = { disability: 'healfind.disability', condition: 'healfind.condition', disease: 'healfind.disease' };
+
+    function chip(label, count, onClick, cls) {
+      var b = el('button', 'hf-chip' + (cls ? ' ' + cls : ''), label); b.type = 'button';
+      if (count != null) b.appendChild(el('small', null, t('hf.count', { n: count })));
+      b.onclick = onClick; return b;
+    }
+    function grid(items, big) { var g = el('div', big ? 'hf-cho' : 'hf-list'); items.forEach(function (x) { g.appendChild(x); }); return g; }
+    function allDisease() { var a = []; (data.disease || []).forEach(function (g) { a = a.concat(g.items); }); return a; }
+
+    function play(item) {
+      player.hidden = false; player.innerHTML = '';
+      player.appendChild(el('div', 'hf-ptitle', t('hf.playTitle', { t: item.t, n: item.n })));
+      var f = el('div', 'hf-frame'), ifr = document.createElement('iframe');
+      ifr.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(item.id);
+      ifr.allow = 'autoplay; encrypted-media; picture-in-picture'; ifr.allowFullscreen = true; ifr.title = item.t;
+      f.appendChild(ifr); player.appendChild(f);
+      var a = el('a', 'hf-yt', t('common.watchYT')); a.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(item.id);
+      a.target = '_blank'; a.rel = 'noopener noreferrer'; player.appendChild(a);
+      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function renderPath() {
+      path.innerHTML = '';
+      if (!mode) return;
+      var top = el('button', null, t(LABEL[mode])); top.type = 'button';
+      top.onclick = function () { cho = null; query = ''; render(); };
+      path.appendChild(top);
+      if (mode === 'disease' && (cho || query)) {
+        path.appendChild(el('span', null, '›'));
+        path.appendChild(el('span', null, query ? t('hf.searchCrumb', { q: query }) : cho));
+      }
+    }
+    function render() {
+      segBtns.forEach(function (b) { var on = b.getAttribute('data-mode') === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      renderPath();
+      body.innerHTML = '';
+      if (!mode) { body.appendChild(el('p', 'hf-msg', t('hf.pick'))); return; }
+      if (!data) {
+        if (loading) { body.appendChild(el('p', 'hf-msg', t('common.loading'))); return; }
+        var m = el('p', 'hf-msg', t('hf.fail') + ' ');
+        var a = el('a', null, t('hf.failApp')); a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener';
+        m.appendChild(a); body.appendChild(m); return;
+      }
+      if (mode !== 'disease') {
+        var list = data[mode] || [];
+        if (!list.length) { body.appendChild(el('p', 'hf-msg', t('hf.empty'))); return; }
+        body.appendChild(grid(list.map(function (x) { return chip(x.t, x.n, function () { play(x); }); })));
+        return;
+      }
+      var inp = el('input', 'hf-search'); inp.type = 'search'; inp.placeholder = t('hf.search'); inp.value = query;
+      inp.oninput = function () { query = inp.value.trim(); renderDiseaseList(); renderPath(); };
+      body.appendChild(inp);
+      var box = el('div'); box.id = 'hfList'; body.appendChild(box);
+      renderDiseaseList();
+      if (query) inp.focus();
+    }
+    function renderDiseaseList() {
+      var box = document.getElementById('hfList'); if (!box) return; box.innerHTML = '';
+      if (query) {
+        var q = query.replace(/\s/g, '');
+        var hits = allDisease().concat(data.condition || [], data.disability || []).filter(function (x) { return x.t.replace(/\s/g, '').indexOf(q) >= 0; });
+        if (!hits.length) { box.appendChild(el('p', 'hf-msg', t('hf.noHit', { q: query }))); return; }
+        box.appendChild(grid(hits.map(function (x) { return chip(x.t, x.n, function () { play(x); }); })));
+        return;
+      }
+      if (!cho) {
+        var groups = data.disease || [];
+        if (!groups.length) { box.appendChild(el('p', 'hf-msg', t('hf.empty'))); return; }
+        box.appendChild(grid(groups.map(function (g) { return chip(g.k, g.items.length, function () { cho = g.k; render(); }); }), true));
+        return;
+      }
+      var grp = (data.disease || []).filter(function (g) { return g.k === cho; })[0];
+      var back = chip(t('hf.back'), null, function () { cho = null; render(); }, 'hf-back');
+      box.appendChild(grid([back].concat((grp ? grp.items : []).map(function (x) { return chip(x.t, x.n, function () { play(x); }); }))));
+    }
+    function load() {
+      if (loading || (data && !failed)) return;
+      try { var c = JSON.parse(localStorage.getItem('mmj_heal') || 'null'); if (c && c.ok) data = c; } catch (e) {}
+      loading = !data; render();
+      getJSON(API + '/healing').then(function (d) {
+        if (d && d.ok) { data = d; failed = false; try { localStorage.setItem('mmj_heal', JSON.stringify(d)); } catch (e) {} }
+      }).catch(function () { failed = true; }).then(function () { loading = false; render(); });
+    }
+    segBtns.forEach(function (b) {
+      b.onclick = function () { mode = b.getAttribute('data-mode'); cho = null; query = ''; load(); render(); };
+    });
+    // 화면에 가까워지면 미리 불러오기
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); } }, { rootMargin: '400px' });
+      io.observe(sec);
+    }
+    render();
+    I18N.onChange(render);
+  }
+
+  function start() { initChat(); initHealfind(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
