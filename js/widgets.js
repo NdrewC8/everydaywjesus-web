@@ -31,7 +31,18 @@
         input = panel.querySelector('#chatInput'), menu = panel.querySelector('#chatMenu');
 
     // 버튼 글자는 번역하되, 서버에 보내는 질문은 서버가 알아듣는 한국어 그대로
-    var MENU = [['chat.menu.sasamo', '사사모 일정 알려주세요'], ['chat.menu.tuesday', '다음 화요치유사역 일정 알려주세요'], ['chat.menu.branch', '지교회 위치와 연락처 알려주세요']];
+    // 두 번째 값이 '#…' 이면 서버에 묻지 않고 홈페이지의 해당 섹션으로 이동한다
+    var MENU = [['chat.menu.sasamo', '사사모 일정 알려주세요'], ['chat.menu.tuesday', '다음 화요치유사역 일정 알려주세요'], ['chat.menu.branch', '#branch']];
+    function goSection(hash) {
+      var sec = document.querySelector(hash);
+      if (!sec) return;
+      toggle(false);
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', hash);
+      var box = sec.querySelector('input[type="search"]');
+      // 휴대폰에서는 키보드가 화면을 가리므로 검색칸 자동 선택은 PC(마우스)에서만
+      if (box && window.matchMedia && matchMedia('(hover: hover)').matches) setTimeout(function () { try { box.focus({ preventScroll: true }); } catch (e) { box.focus(); } }, 600);
+    }
     var busy = false, greeted = false, fabAlert = false;
 
     function labels() {
@@ -43,7 +54,7 @@
       menu.innerHTML = '';
       MENU.forEach(function (m) {
         var b = el('button', null, t(m[0])); b.type = 'button';
-        b.onclick = function () { run(m[1], t(m[0])); };
+        b.onclick = function () { if (m[1].charAt(0) === '#') goSection(m[1]); else run(m[1], t(m[0])); };
         menu.appendChild(b);
       });
       setFab();
