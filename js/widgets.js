@@ -134,18 +134,23 @@
     if (!sec) return;
     var segBtns = sec.querySelectorAll('.hf-seg button'), path = sec.querySelector('#hfPath'),
         body = sec.querySelector('#hfBody'), player = sec.querySelector('#hfPlayer');
-    var data = null, mode = null, cho = null, query = '', loading = false, failed = false;
+    var data = null, mode = null, cho = null, query = '', loading = false, failed = false, playingId = null;
     var LABEL = { disability: 'healfind.disability', condition: 'healfind.condition', disease: 'healfind.disease' };
 
     function chip(label, count, onClick, cls) {
       var b = el('button', 'hf-chip' + (cls ? ' ' + cls : ''), label); b.type = 'button';
+      if (onClick && onClick.itemId) { b.setAttribute('data-id', onClick.itemId); if (onClick.itemId === playingId) b.classList.add('on'); }
       if (count != null) b.appendChild(el('small', null, t('hf.count', { n: count })));
       b.onclick = onClick; return b;
     }
     function grid(items, big) { var g = el('div', big ? 'hf-cho' : 'hf-list'); items.forEach(function (x) { g.appendChild(x); }); return g; }
     function allDisease() { var a = []; (data.disease || []).forEach(function (g) { a = a.concat(g.items); }); return a; }
 
+    function playFn(item) { var f = function () { play(item); }; f.itemId = item.id; return f; }
     function play(item) {
+      playingId = item.id;
+      body.querySelectorAll('.hf-chip.on').forEach(function (c) { c.classList.remove('on'); });
+      body.querySelectorAll('.hf-chip').forEach(function (c) { if (c.getAttribute('data-id') === item.id) c.classList.add('on'); });
       player.hidden = false; player.innerHTML = '';
       player.appendChild(el('div', 'hf-ptitle', t('hf.playTitle', { t: item.t, n: item.n })));
       var f = el('div', 'hf-frame'), ifr = document.createElement('iframe');
@@ -154,7 +159,7 @@
       f.appendChild(ifr); player.appendChild(f);
       var a = el('a', 'hf-yt', t('common.watchYT')); a.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(item.id);
       a.target = '_blank'; a.rel = 'noopener noreferrer'; player.appendChild(a);
-      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function renderPath() {
       path.innerHTML = '';
@@ -168,6 +173,7 @@
       }
     }
     function render() {
+      if (!mode) closePlayer();
       segBtns.forEach(function (b) { var on = b.getAttribute('data-mode') === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
       renderPath();
       body.innerHTML = '';
@@ -181,7 +187,7 @@
       if (mode !== 'disease') {
         var list = data[mode] || [];
         if (!list.length) { body.appendChild(el('p', 'hf-msg', t('hf.empty'))); return; }
-        body.appendChild(grid(list.map(function (x) { return chip(x.t, x.n, function () { play(x); }); })));
+        body.appendChild(grid(list.map(function (x) { return chip(x.t, x.n, playFn(x)); })));
         return;
       }
       var inp = el('input', 'hf-search'); inp.type = 'search'; inp.placeholder = t('hf.search'); inp.value = query;
@@ -197,7 +203,7 @@
         var q = query.replace(/\s/g, '');
         var hits = allDisease().concat(data.condition || [], data.disability || []).filter(function (x) { return x.t.replace(/\s/g, '').indexOf(q) >= 0; });
         if (!hits.length) { box.appendChild(el('p', 'hf-msg', t('hf.noHit', { q: query }))); return; }
-        box.appendChild(grid(hits.map(function (x) { return chip(x.t, x.n, function () { play(x); }); })));
+        box.appendChild(grid(hits.map(function (x) { return chip(x.t, x.n, playFn(x)); })));
         return;
       }
       if (!cho) {
@@ -208,7 +214,7 @@
       }
       var grp = (data.disease || []).filter(function (g) { return g.k === cho; })[0];
       var back = chip(t('hf.back'), null, function () { cho = null; render(); }, 'hf-back');
-      box.appendChild(grid([back].concat((grp ? grp.items : []).map(function (x) { return chip(x.t, x.n, function () { play(x); }); }))));
+      box.appendChild(grid([back].concat((grp ? grp.items : []).map(function (x) { return chip(x.t, x.n, playFn(x)); }))));
     }
     function load() {
       if (loading || (data && !failed)) return;
@@ -218,8 +224,9 @@
         if (d && d.ok) { data = d; failed = false; try { localStorage.setItem('mmj_heal', JSON.stringify(d)); } catch (e) {} }
       }).catch(function () { failed = true; }).then(function () { loading = false; render(); });
     }
+    function closePlayer() { player.hidden = true; player.innerHTML = ''; playingId = null; }
     segBtns.forEach(function (b) {
-      b.onclick = function () { mode = b.getAttribute('data-mode'); cho = null; query = ''; load(); render(); };
+      b.onclick = function () { if (b.getAttribute('data-mode') !== mode) closePlayer(); mode = b.getAttribute('data-mode'); cho = null; query = ''; load(); render(); };
     });
     // 화면에 가까워지면 미리 불러오기
     if ('IntersectionObserver' in window) {

@@ -293,8 +293,11 @@ function bindEvents() {
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
       f.title = th.getAttribute('aria-label') || 'video';
-      th.replaceWith(Object.assign(document.createElement('div'), { className: 'vframe' }));
-      e.target.closest('.vcard').querySelector('.vframe').appendChild(f);
+      // 썸네일 자리를 영상 칸으로 바꾼다 (바꾸기 전에 칸을 만들어 영상부터 넣어 둔다)
+      const frame = document.createElement('div');
+      frame.className = 'vframe';
+      frame.appendChild(f);
+      th.replaceWith(frame);
       return;
     }
     // data-tab 링크 → 경건생활 탭 전환
