@@ -316,5 +316,25 @@ window.EWJ_CONTENT_I18N = {
   'YouTube 채널': {
     en: 'YouTube Channel', ja: 'YouTubeチャンネル', zh: 'YouTube 频道',
     es: 'Canal de YouTube', fr: 'Chaîne YouTube', sw: 'Chaneli ya YouTube'
+  },
+
+  /* ───── 2026-12-07 주간 자동 번역 추가 ───── */
+  "2026.12.05 기준": {
+    en: "As of 2026.12.05", ja: "2026.12.05 現在", zh: "截至 2026.12.05", es: "Al 2026.12.05", fr: "Au 2026.12.05", sw: "Hadi 2026.12.05"
+  },
+  "🙏 사사모 (사랑하는 사람들 모임)\n• 12/5(토) · 있음\n• 12/12(토) · 있음\n• 12/19(토) · 있음\n• 12/26(토) — 없음\n• 1/2(토) — 없음\n\n🕊️ 화요 낮 치유사역\n• 12/8(화) · 있음\n• 12/15(화) · 있음\n• 12/22(화) — 없음\n• 12/29(화) · 있음\n\n✨ 특별 행사\n• 12/25(금) · 성탄절 예배 · 1부 오전 11시 / 2부 오후 3시 · 1부 3,4층 본당 / 2부 1층 다윗의 장막\n\n※ 교회 사정에 따라 시간과 장소가 바뀔 수 있어요. 변경 사항은 카페 공지를 확인해 주세요.": {
+    en: "🙏 SASAMO (Gathering of Beloved People)\n• 12/5 (Sat) · Yes\n• 12/12 (Sat) · Yes\n• 12/19 (Sat) · Yes\n• 12/26 (Sat) — No\n• 1/2 (Sat) — No\n\n🕊️ Tuesday Daytime Healing Ministry\n• 12/8 (Tue) · Yes\n• 12/15 (Tue) · Yes\n• 12/22 (Tue) — No\n• 12/29 (Tue) · Yes\n\n✨ Special Events\n• 12/25 (Fri) · Christmas Service · 1st service 11 AM / 2nd service 3 PM · 1st: Main Sanctuary, 3F–4F / 2nd: Tabernacle of David, 1F\n\n※ Times and places may change depending on church circumstances. Please check the Cafe notices for updates.", ja: "🙏 SASAMO（愛する人々の集い）\n• 12/5（土）· あり\n• 12/12（土）· あり\n• 12/19（土）· あり\n• 12/26（土）— なし\n• 1/2（土）— なし\n\n🕊️ 火曜昼の癒しのミニストリー\n• 12/8（火）· あり\n• 12/15（火）· あり\n• 12/22（火）— なし\n• 12/29（火）· あり\n\n✨ 特別行事\n• 12/25（金）· クリスマス礼拝 · 第1部 午前11時 / 第2部 午後3時 · 第1部 3・4階 本堂 / 第2部 1階 ダビデの幕屋\n\n※ 教会の事情により時間や場所が変更になる場合があります。変更はカフェのお知らせをご確認ください。", zh: "🙏 SASAMO（爱的人聚会）\n• 12/5（六）· 有\n• 12/12（六）· 有\n• 12/19（六）· 有\n• 12/26（六）— 无\n• 1/2（六）— 无\n\n🕊️ 周二白天医治事工\n• 12/8（二）· 有\n• 12/15（二）· 有\n• 12/22（二）— 无\n• 12/29（二）· 有\n\n✨ 特别活动\n• 12/25（五）· 圣诞节礼拜 · 第一堂 上午11点 / 第二堂 下午3点 · 第一堂 3、4楼 主堂 / 第二堂 1楼 大卫的帐幕\n\n※ 时间和地点可能因教会情况而变动，请查看 Cafe 公告了解最新信息。", es: "🙏 SASAMO (Reunión de los Amados)\n• 5/12 (sáb) · Sí\n• 12/12 (sáb) · Sí\n• 19/12 (sáb) · Sí\n• 26/12 (sáb) — No\n• 2/1 (sáb) — No\n\n🕊️ Ministerio de sanidad del martes (de día)\n• 8/12 (mar) · Sí\n• 15/12 (mar) · Sí\n• 22/12 (mar) — No\n• 29/12 (mar) · Sí\n\n✨ Eventos especiales\n• 25/12 (vie) · Culto de Navidad · 1.er culto 11:00 / 2.º culto 15:00 · 1.º: santuario principal, pisos 3 y 4 / 2.º: Tabernáculo de David, piso 1\n\n※ El horario y el lugar pueden cambiar según la iglesia. Consulta los avisos del Cafe.", fr: "🙏 SASAMO (Rassemblement des bien-aimés)\n• 5/12 (sam.) · Oui\n• 12/12 (sam.) · Oui\n• 19/12 (sam.) · Oui\n• 26/12 (sam.) — Non\n• 2/1 (sam.) — Non\n\n🕊️ Ministère de guérison du mardi (en journée)\n• 8/12 (mar.) · Oui\n• 15/12 (mar.) · Oui\n• 22/12 (mar.) — Non\n• 29/12 (mar.) · Oui\n\n✨ Événements spéciaux\n• 25/12 (ven.) · Culte de Noël · 1er culte 11 h / 2e culte 15 h · 1er : sanctuaire principal, 3e–4e étage / 2e : Tabernacle de David, 1er niveau\n\n※ Les horaires et lieux peuvent changer selon l’église. Consultez les annonces du Cafe.", sw: "🙏 SASAMO (Mkutano wa Wapendwa)\n• 5/12 (Jmos) · Upo\n• 12/12 (Jmos) · Upo\n• 19/12 (Jmos) · Upo\n• 26/12 (Jmos) — Haupo\n• 2/1 (Jmos) — Haupo\n\n🕊️ Huduma ya Uponyaji ya Jumanne Mchana\n• 8/12 (Jnne) · Ipo\n• 15/12 (Jnne) · Ipo\n• 22/12 (Jnne) — Haipo\n• 29/12 (Jnne) · Ipo\n\n✨ Matukio Maalum\n• 25/12 (Ijumaa) · Ibada ya Krismasi · Ibada ya 1 saa 5 asubuhi / Ibada ya 2 saa 9 alasiri · Ya 1: Ukumbi mkuu, ghorofa ya 3–4 / Ya 2: Hema ya Daudi, ghorofa ya 1\n\n※ Muda na mahali vinaweza kubadilika kulingana na hali ya kanisa. Tafadhali angalia matangazo ya Cafe."
+  },
+  "설교애니메이션쇼츠": {
+    en: "Sermon Animation Shorts", ja: "説教アニメーション ショート", zh: "讲道动画短视频", es: "Shorts animados de predicaciones", fr: "Shorts animés de prédications", sw: "Video Fupi za Mahubiri ya Katuni"
+  },
+  "살아내는법": {
+    en: "How to Live It Out", ja: "生き抜く方法", zh: "活出来的方法", es: "Cómo vivirlo", fr: "Comment le vivre", sw: "Jinsi ya Kuishi"
+  },
+  "English CCM": {
+    en: "English CCM", ja: "英語CCM", zh: "英文 CCM", es: "CCM en inglés", fr: "CCM en anglais", sw: "CCM za Kiingereza"
+  },
+  "살아내는법 영어찬양": {
+    en: "English worship songs from How to Live It Out", ja: "「生き抜く方法」の英語賛美", zh: "《活出来的方法》英文赞美", es: "Alabanzas en inglés de Cómo vivirlo", fr: "Louanges en anglais de Comment le vivre", sw: "Nyimbo za sifa za Kiingereza za Jinsi ya Kuishi"
   }
 };
