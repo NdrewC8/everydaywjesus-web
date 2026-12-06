@@ -1,4 +1,6 @@
-/* 지교회 목록 — 기존 매매주(everydaywjesus.com)에서 가져온 데이터 */
+/* 지교회 기본 목록 (예비용)
+ * 실제 목록은 app.js 가 매매주 앱(www.everydaywjesus.com/index.html)의 BRANCHES 에서 자동으로 읽어 온다.
+ * 앱을 읽지 못할 때만 이 목록이 보인다. 지교회 추가·수정은 앱의 index.html 에서만 하면 된다. */
 window.EWJ_BRANCHES =[
   {name:'강릉 사랑하는교회',addr:'강원 강릉시 율곡로 2745 3층',tel:'033-644-3079',note:'건물 뒤편 주차장 이용 가능',map:'https://naver.me/G9ppxWBX'},
   {name:'경주 사랑하는교회',addr:'경북 경주시 양정로 269 금학빌딩 3층',tel:'054-773-3079',note:'',map:'https://naver.me/xdMfWVdr'},

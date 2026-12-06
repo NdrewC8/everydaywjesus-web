@@ -218,6 +218,50 @@ function renderList(key) {
   hydrateThumbs(el);
 }
 
+/* ── 지교회 목록: 앱(index.html)의 BRANCHES 를 원본으로 자동 동기화 ──
+   챗봇 서버(mmj_branch_sync.py)와 같은 방식으로 읽는다.
+   - 브라우저에 1시간 보관, 지교회 칸이 화면에 가까워질 때만 앱에서 새로 읽음
+   - 읽기 실패·이상한 결과(10곳 미만)면 js/branches.js 의 기본 목록을 그대로 씀 */
+const BRANCH_SRC = APP_URL.replace(/\/?$/, '/') + 'index.html';
+const BRANCH_KEY = 'ewj_branches_v1';
+const BRANCH_TTL = 60 * 60 * 1000;
+const BR_FIELDS = ['name', 'addr', 'tel', 'note', 'map'];
+const BR_ITEM = new RegExp('\\{\\s*' + BR_FIELDS.map(f => f + "\\s*:\\s*'((?:[^'\\\\]|\\\\.)*)'").join('\\s*,\\s*') + '\\s*\\}', 'g');
+function parseBranches(html) {
+  const m = html.match(/const\s+BRANCHES\s*=\s*\[([\s\S]*?)\n\s*\];/);
+  if (!m) return null;
+  const body = m[1].replace(/\/\*[\s\S]*?\*\//g, '');
+  return [...body.matchAll(BR_ITEM)].map(g => Object.fromEntries(BR_FIELDS.map((f, i) => [f, g[i + 1].replace(/\\(.)/g, '$1')])));
+}
+function useBranches(list) {
+  if (!Array.isArray(list) || list.length < 10) return false;
+  window.EWJ_BRANCHES = list;
+  renderBranches();
+  return true;
+}
+let branchSyncing = false;
+async function syncBranches() {
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(BRANCH_KEY) || 'null'); } catch {}
+  if (cached) useBranches(cached.list);
+  if (branchSyncing || (cached && Date.now() - cached.at < BRANCH_TTL)) return;
+  branchSyncing = true;
+  try {
+    const r = await withTimeout(fetch(BRANCH_SRC + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' }), 10000);
+    if (!r.ok) throw new Error(r.status);
+    const list = parseBranches(await r.text());
+    if (useBranches(list)) { try { localStorage.setItem(BRANCH_KEY, JSON.stringify({ at: Date.now(), list })); } catch {} }
+  } catch (e) {
+    console.warn('앱의 지교회 목록을 읽지 못해 저장된 목록을 표시합니다.', e);
+  } finally { branchSyncing = false; }
+}
+function watchBranches() {
+  const sec = document.getElementById('branch');
+  if (!sec || !('IntersectionObserver' in window)) { syncBranches(); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); syncBranches(); } }, { rootMargin: '600px' });
+  io.observe(sec);
+}
+
 function renderBranches() {
   const all = window.EWJ_BRANCHES || [];
   const q = ($('#branchSearch').value || '').trim();
@@ -370,3 +414,4 @@ bindEvents();
 renderAll();
 I18N.onChange(() => { buildLangSelect(); updateContentNote(); renderAll(); });
 loadRemote();
+watchBranches();
