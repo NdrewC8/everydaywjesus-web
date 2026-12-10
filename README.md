@@ -24,6 +24,15 @@
 기존 앱과 **같은 Firestore(`ewj_*` 컬렉션)를 읽기 전용**으로 불러옵니다.
 → 지금처럼 기존 앱의 관리자 모드에서 올리면 홈페이지에도 자동 반영됩니다.
 불러오기에 실패하면 기존 앱과 동일한 기본 콘텐츠를 보여줍니다.
+단, **설교·치유 칸은 앱 DB 대신 아래 다국어 채널**을 씁니다.
+
+## 설교·치유 영상 (다국어 채널)
+- 설교: [@biblicalpreach](https://www.youtube.com/@biblicalpreach) — 최신 영상 6개 + 재생목록
+- 치유: [@healing.testimonieS](https://www.youtube.com/@healing.testimonieS) — '치유 설교' 재생목록, 그리고 치유간증 찾기(장애별·질환별·질병별 재생목록)
+- `js/youtube.js` 는 `python3 tools/sync_youtube.py` 가 채널에서 **언어별 제목**을 모아 만드는 파일입니다(직접 고치지 않음). 주간 자동 작업에서 함께 갱신합니다.
+- 채널에 번역 제목이 없는 설교 재생목록 이름은 `js/i18n.js` 의 `yt.pl.<재생목록ID>` 로 번역합니다.
+- 치유 재생목록의 장애별/질환별 분류는 스크립트의 `HEAL_GROUP` 에 있고, 새 재생목록은 '질병별'로 들어갑니다.
+- 영상은 화면 언어로 플레이어 언어(`hl`)와 자막(`cc_lang_pref`, `cc_load_policy=1`)을 맞춰 재생합니다.
 
 ## 지교회 목록
 매매주 앱 `index.html`의 `const BRANCHES=[...]`가 **유일한 원본**입니다(챗봇 서버도 같은 곳을 읽음).

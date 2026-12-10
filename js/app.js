@@ -42,7 +42,8 @@ const FIREBASE_CONFIG = {
   appId: '1:913903248333:web:92e694cbf45c5358221a84'
 };
 const COL = k => 'ewj_' + k;
-const KEYS = ['notices', 'sermon', 'books', 'healing', 'prayer', 'praise', 'bible', 'links', 'truth'];
+/* 설교·치유는 웹 전용 다국어 채널(js/youtube.js)을 쓰므로 앱 DB 에서 읽지 않는다 */
+const KEYS = ['notices', 'books', 'prayer', 'praise', 'bible', 'links', 'truth'];
 
 /* 기존 앱과 동일한 기본 콘텐츠 */
 const SEED = {
@@ -58,12 +59,7 @@ const SEED = {
     { title: '구약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlrRNkDvp1Yj2vWH4SEpUyO', sub: 'YouTube 재생목록' },
     { title: '신약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlWy8N59dtWS8WGY-xj_YX9', sub: 'YouTube 재생목록' }
   ],
-  sermon: [],
   books: [],
-  healing: [
-    { title: '치유 간증 쇼츠', url: 'https://youtube.com/playlist?list=PLNFQy-3DVkT9_Q6XJyDz7w4fXV9O-z98-', sub: 'YouTube 재생목록' },
-    { title: '질병명으로 간증 찾기', icon: '🔍', url: 'https://www.youtube.com/@healing_n_testimony', sub: 'YouTube 채널' }
-  ],
   links: [
     { title: '사랑하는교회 홈페이지', icon: '🏠', url: 'https://www.belovedc.com', sub: 'www.belovedc.com' },
     { title: '사랑하는교회 다음카페', icon: '☕', url: 'https://cafe.daum.net/Bigchurch', sub: 'cafe.daum.net/Bigchurch' },
@@ -76,7 +72,6 @@ const SEED = {
 };
 /* 섹션이 비어 있을 때 보여 줄 기본 채널 링크 */
 const EMPTY_FALLBACK = {
-  sermon: { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' },
   books: { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' }
 };
 
@@ -99,11 +94,17 @@ const getVid = u => (u && (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{6,})
 const getPid = u => (u && (u.match(/[?&]list=([\w-]{6,})/) || [])[1]) || null;
 const isYT = u => !!u && /youtube\.com|youtu\.be/.test(u);
 const isChannel = u => !!u && /\/@|\/channel\//.test(u);
+/* 화면 언어로 YouTube 플레이어 언어·자막을 맞춘다 (자막이 있는 영상이면 그 언어 자막이 켜짐) */
+const YT_HL = { zh: 'zh-CN' }, YT_CC = { zh: 'zh-Hans' };
+function ytLangParams() {
+  const l = I18N.lang || 'ko';
+  return l === 'ko' ? '&hl=ko' : `&hl=${YT_HL[l] || l}&cc_load_policy=1&cc_lang_pref=${YT_CC[l] || l}`;
+}
 function embedUrl(u) {
-  const v = getVid(u), p = getPid(u);
-  if (v && p) return `https://www.youtube.com/embed/${v}?list=${p}&autoplay=1`;
-  if (v) return `https://www.youtube.com/embed/${v}?autoplay=1`;
-  if (p) return `https://www.youtube.com/embed/videoseries?list=${p}&autoplay=1`;
+  const v = getVid(u), p = getPid(u), q = ytLangParams();
+  if (v && p) return `https://www.youtube.com/embed/${v}?list=${p}&autoplay=1${q}`;
+  if (v) return `https://www.youtube.com/embed/${v}?autoplay=1${q}`;
+  if (p) return `https://www.youtube.com/embed/videoseries?list=${p}&autoplay=1${q}`;
   return '';
 }
 /* 재생목록 주소만 있을 때: YouTube oEmbed 로 대표 영상 썸네일을 알아낸다 (브라우저에 7일 보관) */
@@ -177,8 +178,8 @@ function videoCard(it, key) {
   const thumb = it.thumb ? safeImg(it.thumb) : (v ? `https://img.youtube.com/vi/${v}/mqdefault.jpg` : '');
   const emb = embedUrl(it.url);
   const pid = !thumb ? getPid(it.url) : null;
-  const sub = it.sub && it.sub !== 'YouTube 재생목록' ? tc(it.sub) : t('common.playlist');
-  const title = tc(it.title);
+  const sub = it.subText || (it.sub && it.sub !== 'YouTube 재생목록' ? tc(it.sub) : t('common.playlist'));
+  const title = it.titleText || tc(it.title);
   return `
     <article class="vcard">
       <button class="vthumb" type="button" data-embed="${esc(emb)}"${pid ? ` data-pid="${esc(pid)}"` : ''} aria-label="${esc(t('common.play'))}: ${esc(title)}">
@@ -200,7 +201,7 @@ function linkCard(it) {
   return `
     <a class="lcard" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">
       <span class="lcard-icon">${esc(it.icon || '🔗')}</span>
-      <span class="lcard-text"><b>${esc(tc(it.title))}</b><small>${esc(tc(it.sub || ''))}</small></span>
+      <span class="lcard-text"><b>${esc(it.titleText || tc(it.title))}</b><small>${esc(tc(it.sub || ''))}</small></span>
       <span class="lcard-arrow">↗</span>
     </a>`;
 }
@@ -216,6 +217,50 @@ function renderList(key) {
     return asLink ? linkCard(it) : videoCard(it, key);
   }).join('');
   hydrateThumbs(el);
+}
+
+/* ── 다국어 유튜브 채널 (설교: @biblicalpreach / 치유: @healing.testimonieS) ──
+   js/youtube.js 는 tools/sync_youtube.py 가 채널에서 언어별 제목을 모아 만든 파일.
+   제목은 화면 언어 → 영어 → 한국어 순으로 고른다. 채널에 번역 제목이 없는 설교 재생목록은 i18n.js 의 yt.pl.* 를 쓴다. */
+const YT = window.EWJ_YT || null;
+const YT_CH = { sermon: 'https://www.youtube.com/@biblicalpreach', healing: 'https://www.youtube.com/@healing.testimonieS' };
+function ytTitle(o) {
+  const l = I18N.lang, tt = o.t || {};
+  const own = tt[l];
+  if (own && (l === 'en' || own !== tt.en)) return own;
+  const k = 'yt.pl.' + o.id, d = t(k);
+  if (d && d !== k) return d;
+  return own || tt.en || tt.ko || '';
+}
+function ytPlaylistCard(p, key) {
+  return videoCard({
+    url: `https://www.youtube.com/playlist?list=${p.id}`,
+    thumb: p.v ? `https://img.youtube.com/vi/${p.v}/mqdefault.jpg` : '',
+    titleText: ytTitle(p),
+    subText: `${t('yt.videos', { n: p.n })} · ${t('yt.subs')}`
+  }, key);
+}
+function ytVideoCard(v) {
+  return videoCard({
+    url: `https://www.youtube.com/watch?v=${v.id}`,
+    titleText: ytTitle(v),
+    subText: t('yt.subs')
+  }, 'sermon');
+}
+function channelCard(key) {
+  return linkCard({ icon: key === 'sermon' ? '📺' : '🕊️', url: YT_CH[key], titleText: t('yt.channel.' + key), sub: YT_CH[key].replace('https://www.youtube.com/', '') });
+}
+function renderYT() {
+  const latest = $('#list-sermon-latest'), sermon = $('#list-sermon'), healing = $('#list-healing');
+  if (!YT) { // 데이터 파일을 못 읽었을 때: 채널 바로가기만
+    if (latest) latest.closest('.yt-block').hidden = true;
+    sermon.innerHTML = channelCard('sermon');
+    healing.innerHTML = channelCard('healing');
+    return;
+  }
+  if (latest) latest.innerHTML = (YT.latest || []).map(ytVideoCard).join('');
+  sermon.innerHTML = (YT.sermon || []).map(p => ytPlaylistCard(p, 'sermon')).join('') + channelCard('sermon');
+  healing.innerHTML = ((YT.healing && YT.healing.sermons) || []).map(p => ytPlaylistCard(p, 'healing')).join('') + channelCard('healing');
 }
 
 /* ── 지교회 목록: 앱(index.html)의 BRANCHES 를 원본으로 자동 동기화 ──
@@ -283,7 +328,8 @@ function renderBranches() {
 
 function renderAll() {
   renderNotices();
-  ['sermon', 'books', 'healing', 'prayer', 'praise', 'bible', 'links', 'truth'].forEach(renderList);
+  renderYT();
+  ['books', 'prayer', 'praise', 'bible', 'links', 'truth'].forEach(renderList);
   renderBranches();
 }
 

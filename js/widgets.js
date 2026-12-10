@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────
  * 매매주 챗봇 + 치유간증 찾기
- *  기존 매매주 앱(www.everydaywjesus.com)과 같은 서버(ssbi.kr/mmj)를 씁니다.
- *  화면 문구는 i18n.js 로 번역되고, 서버가 주는 답변·질병명은 한국어 그대로입니다.
+ *  챗봇은 기존 매매주 앱(www.everydaywjesus.com)과 같은 서버(ssbi.kr/mmj)를 씁니다(답변은 한국어).
+ *  치유간증 찾기는 다국어 채널 @healing.testimonieS 의 재생목록(js/youtube.js)을 씁니다.
  * ────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -12,6 +12,11 @@
     var s = I18N.t(k);
     if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); });
     return s;
+  }
+  /* 화면 언어로 YouTube 플레이어 언어·자막 맞추기 (app.js 와 같은 규칙) */
+  function ytLangParams() {
+    var l = I18N.lang || 'ko', hl = { zh: 'zh-CN' }[l] || l, cc = { zh: 'zh-Hans' }[l] || l;
+    return l === 'ko' ? '&hl=ko' : '&hl=' + hl + '&cc_load_policy=1&cc_lang_pref=' + cc;
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function getJSON(url, opt) {
@@ -155,7 +160,7 @@
       b.onclick = onClick; return b;
     }
     function grid(items, big) { var g = el('div', big ? 'hf-cho' : 'hf-list'); items.forEach(function (x) { g.appendChild(x); }); return g; }
-    function allDisease() { var a = []; (data.disease || []).forEach(function (g) { a = a.concat(g.items); }); return a; }
+    function allDisease() { return data.disease || []; }
 
     function playFn(item) { var f = function () { play(item); }; f.itemId = item.id; return f; }
     function play(item) {
@@ -165,7 +170,7 @@
       player.hidden = false; player.innerHTML = '';
       player.appendChild(el('div', 'hf-ptitle', t('hf.playTitle', { t: item.t, n: item.n })));
       var f = el('div', 'hf-frame'), ifr = document.createElement('iframe');
-      ifr.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(item.id);
+      ifr.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(item.id) + '&autoplay=1' + ytLangParams();
       ifr.allow = 'autoplay; encrypted-media; picture-in-picture'; ifr.allowFullscreen = true; ifr.title = item.t;
       f.appendChild(ifr); player.appendChild(f);
       var a = el('a', 'hf-yt', t('common.watchYT')); a.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(item.id);
@@ -191,8 +196,8 @@
       if (!mode) { body.appendChild(el('p', 'hf-msg', t('hf.pick'))); return; }
       if (!data) {
         if (loading) { body.appendChild(el('p', 'hf-msg', t('common.loading'))); return; }
-        var m = el('p', 'hf-msg', t('hf.fail') + ' ');
-        var a = el('a', null, t('hf.failApp')); a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener';
+        var m = el('p', 'hf-msg');
+        var a = el('a', null, t('yt.channel.healing') + ' ↗'); a.href = 'https://www.youtube.com/@healing.testimonieS'; a.target = '_blank'; a.rel = 'noopener';
         m.appendChild(a); body.appendChild(m); return;
       }
       if (mode !== 'disease') {
@@ -211,30 +216,35 @@
     function renderDiseaseList() {
       var box = document.getElementById('hfList'); if (!box) return; box.innerHTML = '';
       if (query) {
-        var q = query.replace(/\s/g, '');
-        var hits = allDisease().concat(data.condition || [], data.disability || []).filter(function (x) { return x.t.replace(/\s/g, '').indexOf(q) >= 0; });
+        var q = query.replace(/\s/g, '').toLowerCase();
+        var hits = allDisease().concat(data.condition || [], data.disability || []).filter(function (x) { return x.all.indexOf(q) >= 0; });
         if (!hits.length) { box.appendChild(el('p', 'hf-msg', t('hf.noHit', { q: query }))); return; }
         box.appendChild(grid(hits.map(function (x) { return chip(x.t, x.n, playFn(x)); })));
         return;
       }
-      if (!cho) {
-        var groups = data.disease || [];
-        if (!groups.length) { box.appendChild(el('p', 'hf-msg', t('hf.empty'))); return; }
-        box.appendChild(grid(groups.map(function (g) { return chip(g.k, g.items.length, function () { cho = g.k; render(); }); }), true));
-        return;
+      var items = data.disease || [];
+      if (!items.length) { box.appendChild(el('p', 'hf-msg', t('hf.empty'))); return; }
+      box.appendChild(grid(items.map(function (x) { return chip(x.t, x.n, playFn(x)); })));
+    }
+    /* 다국어 채널 @healing.testimonieS 의 재생목록 (js/youtube.js, tools/sync_youtube.py 로 갱신).
+       칩 이름은 화면 언어의 재생목록 제목에서 'Healing Testimonies · ' 같은 앞부분을 뗀 것.
+       검색은 모든 언어 제목에서 찾는다. */
+    function label(p) {
+      var tt = p.t || {}, s = tt[I18N.lang] || tt.en || tt.ko || '';
+      return s.split(' · ').pop();
+    }
+    function build() {
+      var H = (window.EWJ_YT && window.EWJ_YT.healing) || null;
+      if (!H) { data = null; return; }
+      function map(list) {
+        return (list || []).map(function (p) {
+          var all = Object.keys(p.t || {}).map(function (k) { return p.t[k]; }).join('|').replace(/\s/g, '').toLowerCase();
+          return { id: p.id, t: label(p), n: p.n, all: all };
+        });
       }
-      var grp = (data.disease || []).filter(function (g) { return g.k === cho; })[0];
-      var back = chip(t('hf.back'), null, function () { cho = null; render(); }, 'hf-back');
-      box.appendChild(grid([back].concat((grp ? grp.items : []).map(function (x) { return chip(x.t, x.n, playFn(x)); }))));
+      data = { disability: map(H.disability), condition: map(H.condition), disease: map(H.disease) };
     }
-    function load() {
-      if (loading || (data && !failed)) return;
-      try { var c = JSON.parse(localStorage.getItem('mmj_heal') || 'null'); if (c && c.ok) data = c; } catch (e) {}
-      loading = !data; render();
-      getJSON(API + '/healing').then(function (d) {
-        if (d && d.ok) { data = d; failed = false; try { localStorage.setItem('mmj_heal', JSON.stringify(d)); } catch (e) {} }
-      }).catch(function () { failed = true; }).then(function () { loading = false; render(); });
-    }
+    function load() { if (!data) build(); }
     function closePlayer() { player.hidden = true; player.innerHTML = ''; playingId = null; }
     segBtns.forEach(function (b) {
       b.onclick = function () { if (b.getAttribute('data-mode') !== mode) closePlayer(); mode = b.getAttribute('data-mode'); cho = null; query = ''; load(); render(); };
@@ -244,8 +254,9 @@
       var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); } }, { rootMargin: '400px' });
       io.observe(sec);
     }
+    build();
     render();
-    I18N.onChange(render);
+    I18N.onChange(function () { build(); closePlayer(); render(); });
   }
 
   function start() { initChat(); initHealfind(); }

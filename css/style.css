@@ -289,3 +289,8 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
   .footer-bottom { flex-direction: column; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ── 다국어 유튜브 채널 ── */
+.sub-h { font-size: 17px; color: var(--gold-light); margin: 26px 0 14px; font-weight: 700; }
+.sub-h:first-child { margin-top: 0; }
+.yt-note { color: var(--text-dim); font-size: 13.5px; margin: -6px 0 18px; }
