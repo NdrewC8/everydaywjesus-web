@@ -42,13 +42,24 @@ const FIREBASE_CONFIG = {
   appId: '1:913903248333:web:92e694cbf45c5358221a84'
 };
 const COL = k => 'ewj_' + k;
-/* 설교·치유는 웹 전용 다국어 채널(js/youtube.js)을 쓰므로 앱 DB 에서 읽지 않는다.
-   경건생활(기도·찬양·성경)과 진실의 방은 홈페이지에서 뺐다. */
-const KEYS = ['notices', 'books', 'links'];
+/* 설교·치유는 웹 전용 다국어 채널(js/youtube.js)을 쓰므로 앱 DB 에서 읽지 않는다 */
+/* 진실의 방은 홈페이지에서 뺐다 */
+const KEYS = ['notices', 'books', 'prayer', 'praise', 'bible', 'links'];
 
 /* 기존 앱과 동일한 기본 콘텐츠 */
 const SEED = {
   notices: [],
+  prayer: [
+    { title: '매일 기도 플레이리스트', url: 'https://www.youtube.com/playlist?list=PLNFQy-3DVkT-CsYiuJi_roaTSGO6ds4y1', sub: 'YouTube 재생목록' },
+    { title: '기도할 때 듣는 찬양', url: 'https://youtube.com/playlist?list=PLkwxjHscKmIlCRcXpqmussbtEIbYDNaiL', sub: 'YouTube 재생목록' }
+  ],
+  praise: [
+    { title: '주일 찬양 재생목록', url: 'https://www.youtube.com/playlist?list=PLs-cSqzK9QvUCVWP5B8o4kX62Ze6YhAYx', sub: 'YouTube 재생목록' }
+  ],
+  bible: [
+    { title: '구약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlrRNkDvp1Yj2vWH4SEpUyO', sub: 'YouTube 재생목록' },
+    { title: '신약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlWy8N59dtWS8WGY-xj_YX9', sub: 'YouTube 재생목록' }
+  ],
   books: [],
   links: [
     { title: '사랑하는교회 홈페이지', icon: '🏠', url: 'https://www.belovedc.com', sub: 'www.belovedc.com' },
@@ -171,7 +182,7 @@ function videoCard(it, key) {
     <article class="vcard">
       <button class="vthumb" type="button" data-embed="${esc(emb)}"${pid ? ` data-pid="${esc(pid)}"` : ''} aria-label="${esc(t('common.play'))}: ${esc(title)}">
         ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-        <span class="vthumb-ph">✝</span>
+        <span class="vthumb-ph">${key === 'praise' ? '🎵' : key === 'bible' ? '📖' : key === 'prayer' ? '🙏' : '✝'}</span>
         <span class="vplay">▶</span>
       </button>
       <div class="vinfo">
@@ -316,7 +327,7 @@ function renderBranches() {
 function renderAll() {
   renderNotices();
   renderYT();
-  ['books', 'links'].forEach(renderList);
+  ['books', 'prayer', 'praise', 'bible', 'links'].forEach(renderList);
   renderBranches();
 }
 
@@ -355,6 +366,11 @@ async function loadRemote() {
 }
 
 /* ── 상호작용 ── */
+function openTab(name) {
+  $$('#devotion .tab').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+  $$('#devotion .pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+}
+
 function bindEvents() {
   // 영상 썸네일 → 그 자리에서 재생
   document.addEventListener('click', e => {
@@ -372,12 +388,16 @@ function bindEvents() {
       th.replaceWith(frame);
       return;
     }
+    // data-tab 링크 → 경건생활 탭 전환
+    const tl = e.target.closest('[data-tab]');
+    if (tl) openTab(tl.dataset.tab);
     // 모바일 메뉴: 링크를 누르면 닫기
     const navA = e.target.closest('.gnb a');
     const isParent = navA && navA.classList.contains('gnb-link') && navA.nextElementSibling;
     if (navA && !isParent && document.body.classList.contains('menu-open')) toggleMenu(false);
   });
 
+  $$('#devotion .tab').forEach(b => b.addEventListener('click', () => openTab(b.dataset.pane)));
 
   $('#branchSearch').addEventListener('input', renderBranches);
 

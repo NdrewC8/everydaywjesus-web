@@ -29,7 +29,7 @@
   var DICT = {
     ko: {
       'meta.title': '매매주 · 매일 매일을 주님께',
-      'meta.desc': '설교와 치유 간증, 지교회 소식을 한 곳에 모았습니다',
+      'meta.desc': '매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다',
       'brand.name': '매매주',
       'brand.tagline': '매일 매일을 주님께',
 
@@ -62,7 +62,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': '매일 매일을 주님께',
-      'hero.desc': '설교와 치유 간증을 한 곳에서. 하루의 시작과 끝을 주님과 함께하세요.',
+      'hero.desc': '기도, 찬양, 성경, 설교를 한 곳에서. 하루의 시작과 끝을 주님과 함께하세요.',
       'hero.cta.sermon': '오늘의 설교 듣기',
       'hero.cta.prayer': '함께 기도하기',
       'hero.verse': '예수 그리스도는 어제나 오늘이나 영원토록 동일하시니라',
@@ -178,7 +178,7 @@
 
     en: {
       'meta.title': 'Everyday with Jesus',
-      'meta.desc': 'Sermons, healing testimonies and church news — all in one place.',
+      'meta.desc': 'Prayer, worship, Bible reading and sermons for your daily walk with God — all in one place.',
       'brand.name': 'Everyday with Jesus',
       'brand.tagline': 'Every day, to the Lord',
 
@@ -211,7 +211,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': 'Every day, to the Lord',
-      'hero.desc': 'Sermons and healing testimonies in one place. Begin and end each day with Jesus.',
+      'hero.desc': 'Prayer, worship, Scripture and sermons in one place. Begin and end each day with Jesus.',
       'hero.cta.sermon': "Listen to Today's Sermon",
       'hero.cta.prayer': 'Pray with Us',
       'hero.verse': 'Jesus Christ is the same yesterday, and to day, and for ever.',
@@ -327,7 +327,7 @@
 
     ja: {
       'meta.title': '毎日イエスと共に',
-      'meta.desc': '説教、癒しの証し、教会のお知らせをひとつにまとめました。',
+      'meta.desc': '日々の信仰生活に必要な祈り、賛美、聖書、説教をひとつにまとめました。',
       'brand.name': '毎日イエスと共に',
       'brand.tagline': '毎日を主に',
 
@@ -360,7 +360,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': '毎日を主に',
-      'hero.desc': '説教と癒しの証しをひとつの場所で。一日の始まりと終わりを主と共に。',
+      'hero.desc': '祈り、賛美、聖書、説教をひとつの場所で。一日の始まりと終わりを主と共に。',
       'hero.cta.sermon': '今日の説教を聞く',
       'hero.cta.prayer': '共に祈る',
       'hero.verse': 'イエス・キリストは、きのうも、きょうも、いつまでも同じです。',
@@ -476,7 +476,7 @@
 
     zh: {
       'meta.title': '天天与主同行',
-      'meta.desc': '讲道、医治见证与教会消息，汇集于一处。',
+      'meta.desc': '日常灵修所需的祷告、赞美、圣经与讲道，汇集于一处。',
       'brand.name': '天天与主同行',
       'brand.tagline': '每一天都献给主',
 
@@ -509,7 +509,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': '每一天都献给主',
-      'hero.desc': '讲道与医治见证，尽在一处。与主一同开始、结束每一天。',
+      'hero.desc': '祷告、赞美、圣经、讲道，尽在一处。与主一同开始、结束每一天。',
       'hero.cta.sermon': '收听今日讲道',
       'hero.cta.prayer': '一同祷告',
       'hero.verse': '耶稣基督昨日、今日、一直到永远，是一样的。',
@@ -625,7 +625,7 @@
 
     es: {
       'meta.title': 'Cada día con Jesús',
-      'meta.desc': 'Predicaciones, testimonios de sanidad y noticias de la iglesia, todo en un solo lugar.',
+      'meta.desc': 'Oración, alabanza, Biblia y predicaciones para tu vida devocional diaria, todo en un solo lugar.',
       'brand.name': 'Cada día con Jesús',
       'brand.tagline': 'Cada día, para el Señor',
 
@@ -658,7 +658,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': 'Cada día, para el Señor',
-      'hero.desc': 'Predicaciones y testimonios de sanidad en un solo lugar. Comienza y termina cada día con Jesús.',
+      'hero.desc': 'Oración, alabanza, Escritura y predicaciones en un solo lugar. Comienza y termina cada día con Jesús.',
       'hero.cta.sermon': 'Escuchar la predicación de hoy',
       'hero.cta.prayer': 'Orar juntos',
       'hero.verse': 'Jesucristo es el mismo ayer, y hoy, y por los siglos.',
@@ -774,7 +774,7 @@
 
     fr: {
       'meta.title': 'Chaque jour avec Jésus',
-      'meta.desc': 'Prédications, témoignages de guérison et nouvelles de l’Église, réunis en un seul lieu.',
+      'meta.desc': 'Prière, louange, Bible et prédications pour votre vie de dévotion quotidienne, réunies en un seul lieu.',
       'brand.name': 'Chaque jour avec Jésus',
       'brand.tagline': 'Chaque jour, au Seigneur',
 
@@ -807,7 +807,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': 'Chaque jour, au Seigneur',
-      'hero.desc': 'Prédications et témoignages de guérison en un seul lieu. Commencez et terminez chaque jour avec Jésus.',
+      'hero.desc': 'Prière, louange, Écritures et prédications en un seul lieu. Commencez et terminez chaque jour avec Jésus.',
       'hero.cta.sermon': "Écouter la prédication du jour",
       'hero.cta.prayer': 'Prier ensemble',
       'hero.verse': 'Jésus-Christ est le même hier, aujourd’hui, et éternellement.',
@@ -923,7 +923,7 @@
 
     sw: {
       'meta.title': 'Kila Siku na Yesu',
-      'meta.desc': 'Mahubiri, shuhuda za uponyaji na habari za kanisa — mahali pamoja.',
+      'meta.desc': 'Maombi, sifa, Biblia na mahubiri kwa maisha yako ya ibada ya kila siku — mahali pamoja.',
       'brand.name': 'Kila Siku na Yesu',
       'brand.tagline': 'Kila siku kwa Bwana',
 
@@ -956,7 +956,7 @@
 
       'hero.eyebrow': 'EVERYDAY WITH JESUS',
       'hero.title': 'Kila siku kwa Bwana',
-      'hero.desc': 'Mahubiri na shuhuda za uponyaji mahali pamoja. Anza na umalize kila siku pamoja na Yesu.',
+      'hero.desc': 'Maombi, sifa, Maandiko na mahubiri mahali pamoja. Anza na umalize kila siku pamoja na Yesu.',
       'hero.cta.sermon': 'Sikiliza Mahubiri ya Leo',
       'hero.cta.prayer': 'Omba Pamoja Nasi',
       'hero.verse': 'Yesu Kristo ni yeye yule jana na leo na hata milele.',
