@@ -3,6 +3,7 @@
 
 - 설교: https://www.youtube.com/@biblicalpreach
 - 치유: https://www.youtube.com/@healing.testimonieS
+- 말씀 쇼츠: https://www.youtube.com/@살아내는법 의 '오늘을 살아내는 말씀 한 줄' 재생목록
 
 각 재생목록 페이지를 7개 언어(hl)로 읽어, 채널이 등록해 둔 언어별 제목을 모은다.
 영상 수와 대표 영상(썸네일용)도 함께 저장한다. 외부 라이브러리 없이 동작한다.
@@ -44,6 +45,10 @@ HEAL_GROUP = {
     'PLXFBQJ-pLVJw': 'condition',    # Cancer & Tumors
     'PLV-CB1NOo3uc': 'condition',    # Eye Diseases
 }
+# 말씀 쇼츠(설교 애니메이션) 재생목록과 보여 줄 최대 개수
+SHORTS_PLAYLIST = 'PLftzoJofcs1Q'
+SHORTS_LIMIT = 24
+
 # 공개 목록에 넣지 않을 재생목록 (예: 내부 보관용 '미저장영상')
 EXCLUDE = {'PLjWI_bHo4JfndSLsGnt6jcr51C5xFB2fN'}
 HANGUL = re.compile(r'[가-힣]')
@@ -161,14 +166,48 @@ def latest_videos(url, limit=6):
     return out
 
 
+def playlist_shorts(pid, limit=SHORTS_LIMIT):
+    """쇼츠로 된 재생목록의 영상들(재생목록 순서)을 언어별 제목과 함께."""
+    order, titles, thumbs = [], {}, {}
+    for code, hl in LANGS.items():
+        d = page_data(f'https://www.youtube.com/playlist?list={pid}&hl={hl}&persist_hl=1', hl)
+        for sh in walk(d, 'shortsLockupViewModel'):
+            ep = sh.get('onTap', {}).get('innertubeCommand', {}).get('reelWatchEndpoint', {})
+            vid = ep.get('videoId')
+            if not vid:
+                continue
+            t = sh.get('overlayMetadata', {}).get('primaryText', {}).get('content', '').strip()
+            if code == 'ko':
+                if len(order) < limit and vid not in order:
+                    order.append(vid)
+                m = re.search(r'"(https://i\.ytimg\.com/vi/[\w-]+/[^"]+)"', json.dumps(sh.get('thumbnailViewModel', sh)))
+                if m:
+                    thumbs[vid] = m.group(1)
+            if t:
+                titles.setdefault(vid, {})[code] = t
+    out = []
+    for vid in order:
+        t = titles.get(vid, {})
+        ko, base = t.get('ko', ''), t.get('en') or t.get('ko', '')
+        # 채널에 그 언어 번역이 없으면 YouTube 는 한국어 원제를 준다 → 영어로 대신
+        tt = {k: (t.get(k) if t.get(k) and (k == 'ko' or t.get(k) != ko) else base) for k in LANGS}
+        out.append({'id': vid, 'th': thumbs.get(vid, ''), 't': tt})
+    return out
+
+
 def main():
     check = '--check' in sys.argv
-    data = {'latest': [], 'sermon': [], 'healing': {'sermons': [], 'disability': [], 'condition': [], 'disease': []}}
+    data = {'latest': [], 'shorts': [], 'sermon': [], 'healing': {'sermons': [], 'disability': [], 'condition': [], 'disease': []}}
     warn = []
 
     data['latest'] = latest_videos(CHANNELS['sermon'])
     for v in data['latest']:
         print('최신', v['id'], v['t']['en'])
+
+    data['shorts'] = playlist_shorts(SHORTS_PLAYLIST)
+    print('쇼츠', len(data['shorts']), '개')
+    if not data['shorts']:
+        warn.append('말씀 쇼츠를 읽지 못했습니다')
 
     sermon_pls = channel_playlists(CHANNELS['sermon'])
     sermon_pls.sort(key=lambda p: SERMON_ORDER.index(p[0]) if p[0] in SERMON_ORDER else 99)

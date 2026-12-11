@@ -336,5 +336,19 @@ window.EWJ_CONTENT_I18N = {
   },
   "살아내는법 영어찬양": {
     en: "English worship songs from How to Live It Out", ja: "「生き抜く方法」の英語賛美", zh: "《活出来的方法》英文赞美", es: "Alabanzas en inglés de Cómo vivirlo", fr: "Louanges en anglais de Comment le vivre", sw: "Nyimbo za sifa za Kiingereza za Jinsi ya Kuishi"
+    },
+
+  /* ───── 2026-12-11 웹 전용 찬양 (살아내는법) ───── */
+  "말씀으로 부르는 노래": {
+    en: "Songs Sung from the Word", ja: "御言葉で歌う歌", zh: "用话语唱出的歌", es: "Canciones cantadas con la Palabra", fr: "Chants inspirés de la Parole", sw: "Nyimbo Zinazoimbwa kwa Neno"
+  },
+  "CCM 플레이리스트": {
+    en: "CCM Playlist", ja: "CCMプレイリスト", zh: "CCM 播放列表", es: "Lista de CCM", fr: "Playlist CCM", sw: "Orodha ya CCM"
+  },
+  "CCM 플레이리스트 (MR)": {
+    en: "CCM Playlist (Instrumental / MR)", ja: "CCMプレイリスト（MR・伴奏）", zh: "CCM 播放列表（伴奏 MR）", es: "Lista de CCM (pista instrumental)", fr: "Playlist CCM (instrumental)", sw: "Orodha ya CCM (muziki bila sauti / MR)"
+  },
+  "살아내는법 · 반주(MR)": {
+    en: "How to Live It Out · Instrumental (MR)", ja: "生き抜く方法 · 伴奏（MR）", zh: "活出来的方法 · 伴奏（MR）", es: "Cómo vivirlo · Pista instrumental", fr: "Comment le vivre · Instrumental", sw: "Jinsi ya Kuishi · Muziki bila sauti (MR)"
   }
 };

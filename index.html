@@ -62,6 +62,7 @@
           <a href="#sermon" class="gnb-link" data-i18n="nav.word">말씀</a>
           <ul class="sub">
             <li><a href="#sermon" data-i18n="nav.word.sermon">설교</a></li>
+            <li><a href="#shorts" data-i18n="yt.shorts">말씀 쇼츠</a></li>
             <li><a href="#books" data-i18n="nav.word.books">저서별 설교</a></li>
             <li><a href="#devotion" data-tab="bible" data-i18n="nav.word.bible">성경</a></li>
           </ul>
@@ -170,7 +171,19 @@
     </div>
   </section>
 
-  <section class="sec" id="books">
+  <!-- ───────── 말씀 쇼츠 (@살아내는법) ───────── -->
+  <section class="sec" id="shorts">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="yt.shorts">말씀 쇼츠</h2>
+        <p data-i18n="yt.shorts.sub">오늘을 살아내는 말씀 한 줄 · 1분 설교 애니메이션</p>
+      </div>
+      <div class="shorts-row" id="list-shorts"></div>
+      <p class="shorts-more"><a href="https://www.youtube.com/playlist?list=PLftzoJofcs1Q" target="_blank" rel="noopener noreferrer"><span data-i18n="yt.more">모두 보기</span> ↗</a></p>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="books">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.books">저서별 설교</h2>
@@ -181,7 +194,7 @@
   </section>
 
   <!-- ───────── 치유 ───────── -->
-  <section class="sec sec-dark" id="healing">
+  <section class="sec" id="healing">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.healing">치유</h2>
@@ -205,7 +218,7 @@
   </section>
 
   <!-- ───────── 경건생활 (기도/찬양/성경 탭) ───────── -->
-  <section class="sec" id="devotion">
+  <section class="sec sec-dark" id="devotion">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.devotion">경건생활</h2>
@@ -223,7 +236,7 @@
   </section>
 
   <!-- ───────── 지교회 ───────── -->
-  <section class="sec sec-dark" id="branch">
+  <section class="sec" id="branch">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.branch">지교회 찾기</h2>
@@ -238,7 +251,7 @@
   </section>
 
   <!-- ───────── 바로가기 ───────── -->
-  <section class="sec" id="links">
+  <section class="sec sec-dark" id="links">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.links">바로가기</h2>
@@ -303,6 +316,7 @@
 
 <script src="js/branches.js"></script>
 <script src="js/youtube.js"></script>
+<script src="js/web-content.js"></script>
 <script src="js/content-i18n.js"></script>
 <script src="js/widgets.js"></script>
 <script type="module" src="js/app.js"></script>

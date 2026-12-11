@@ -294,3 +294,14 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
 .sub-h { font-size: 17px; color: var(--gold-light); margin: 26px 0 14px; font-weight: 700; }
 .sub-h:first-child { margin-top: 0; }
 .yt-note { color: var(--text-dim); font-size: 13.5px; margin: -6px 0 18px; }
+
+/* ── 말씀 쇼츠 (세로 카드 가로 스크롤) ── */
+.shorts-row { display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
+.scard { scroll-snap-align: start; }
+.scard .sthumb, .scard .vframe { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--border); padding: 0; cursor: pointer; }
+.scard .sthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scard .vframe iframe { width: 100%; height: 100%; border: 0; }
+.scard h3 { font-size: 14px; font-weight: 500; line-height: 1.45; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.shorts-more { margin-top: 14px; text-align: right; }
+.shorts-more a { color: var(--gold-light); font-size: 14px; }
+@media (max-width: 600px) { .shorts-row { grid-auto-columns: 150px; } }

@@ -42,39 +42,19 @@ const FIREBASE_CONFIG = {
   appId: '1:913903248333:web:92e694cbf45c5358221a84'
 };
 const COL = k => 'ewj_' + k;
-/* 설교·치유는 웹 전용 다국어 채널(js/youtube.js)을 쓰므로 앱 DB 에서 읽지 않는다 */
-/* 진실의 방은 홈페이지에서 뺐다 */
-const KEYS = ['notices', 'books', 'prayer', 'praise', 'bible', 'links'];
-
-/* 기존 앱과 동일한 기본 콘텐츠 */
-const SEED = {
-  notices: [],
-  prayer: [
-    { title: '매일 기도 플레이리스트', url: 'https://www.youtube.com/playlist?list=PLNFQy-3DVkT-CsYiuJi_roaTSGO6ds4y1', sub: 'YouTube 재생목록' },
-    { title: '기도할 때 듣는 찬양', url: 'https://youtube.com/playlist?list=PLkwxjHscKmIlCRcXpqmussbtEIbYDNaiL', sub: 'YouTube 재생목록' }
-  ],
-  praise: [
-    { title: '주일 찬양 재생목록', url: 'https://www.youtube.com/playlist?list=PLs-cSqzK9QvUCVWP5B8o4kX62Ze6YhAYx', sub: 'YouTube 재생목록' }
-  ],
-  bible: [
-    { title: '구약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlrRNkDvp1Yj2vWH4SEpUyO', sub: 'YouTube 재생목록' },
-    { title: '신약 성경 통독', url: 'https://www.youtube.com/playlist?list=PLkwxjHscKmIlWy8N59dtWS8WGY-xj_YX9', sub: 'YouTube 재생목록' }
-  ],
-  books: [],
-  links: [
-    { title: '사랑하는교회 홈페이지', icon: '🏠', url: 'https://www.belovedc.com', sub: 'www.belovedc.com' },
-    { title: '사랑하는교회 다음카페', icon: '☕', url: 'https://cafe.daum.net/Bigchurch', sub: 'cafe.daum.net/Bigchurch' },
-    { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' },
-    { title: 'MP3 자료실', icon: '🎧', url: 'https://holyvirus1225.wixsite.com/belovedc', sub: 'holyvirus1225.wixsite.com' }
-  ]
-};
+/* 앱과 홈페이지는 분리 운영한다.
+   - 공지만 앱 DB(ewj_notices)에서 읽어 공유
+   - 저서별 설교·경건생활·바로가기는 js/web-content.js (웹 전용, 직접 편집)
+   - 설교·치유·말씀 쇼츠는 js/youtube.js (tools/sync_youtube.py 자동 생성) */
+const KEYS = ['notices'];
+const SEED = { notices: [], ...(window.EWJ_WEB_CONTENT || {}) };
 /* 섹션이 비어 있을 때 보여 줄 기본 채널 링크 */
 const EMPTY_FALLBACK = {
   books: { title: '사랑하는교회 유튜브', icon: '📺', url: 'https://www.youtube.com/@belovedch', sub: '@belovedch' }
 };
 
 const cache = {};
-KEYS.forEach(k => { cache[k] = (SEED[k] || []).map((it, i) => ({ ...it, id: `seed-${k}-${i}` })); });
+Object.keys(SEED).forEach(k => { cache[k] = (SEED[k] || []).map((it, i) => ({ ...it, id: `seed-${k}-${i}` })); });
 
 /* ── 유틸 ── */
 const $ = (s, r = document) => r.querySelector(s);
@@ -248,6 +228,26 @@ function ytVideoCard(v) {
 function channelCard(key) {
   return linkCard({ icon: key === 'sermon' ? '📺' : '🕊️', url: YT_CH[key], titleText: t('yt.channel.' + key), sub: YT_CH[key].replace('https://www.youtube.com/', '') });
 }
+/* 말씀 쇼츠: 세로 카드가 옆으로 넘어가는 줄. 누르면 그 자리에서 세로 영상으로 재생 */
+function renderShorts() {
+  const el = $('#list-shorts');
+  if (!el) return;
+  const list = (YT && YT.shorts) || [];
+  $('#shorts').hidden = !list.length;
+  el.innerHTML = list.map(v => {
+    const title = ytTitle(v);
+    const th = v.th ? safeImg(v.th) : `https://i.ytimg.com/vi/${v.id}/oar2.jpg`;
+    return `
+    <article class="scard">
+      <button class="vthumb sthumb" type="button" data-embed="https://www.youtube.com/embed/${esc(v.id)}?autoplay=1&playsinline=1${esc(ytLangParams())}" aria-label="${esc(t('common.play'))}: ${esc(title)}">
+        <img src="${esc(th)}" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${esc(v.id)}/oar2.jpg'}else{this.remove()}">
+        <span class="vplay">▶</span>
+      </button>
+      <h3>${esc(title)}</h3>
+    </article>`;
+  }).join('');
+}
+
 function renderYT() {
   const latest = $('#list-sermon-latest'), sermon = $('#list-sermon'), healing = $('#list-healing');
   if (!YT) { // 데이터 파일을 못 읽었을 때: 채널 바로가기만
@@ -327,6 +327,7 @@ function renderBranches() {
 function renderAll() {
   renderNotices();
   renderYT();
+  renderShorts();
   ['books', 'prayer', 'praise', 'bible', 'links'].forEach(renderList);
   renderBranches();
 }
