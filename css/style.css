@@ -162,11 +162,6 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
 .healfind > p { margin: 6px 0 20px; }
 
 /* 탭 */
-.tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
-.tab { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 500; }
-.tab.active { background: var(--gold); color: var(--deep); border-color: var(--gold); }
-.pane { display: none; }
-.pane.active { display: grid; }
 
 /* 지교회 */
 .branch-tools { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }

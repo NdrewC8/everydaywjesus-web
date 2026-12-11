@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>매매주 · 매일 매일을 주님께</title>
-  <meta name="description" content="매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다" />
+  <meta name="description" content="설교와 치유 간증, 지교회 소식을 한 곳에 모았습니다" />
   <meta property="og:title" content="매매주 · Everyday with Jesus" />
-  <meta property="og:description" content="매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다" />
+  <meta property="og:description" content="설교와 치유 간증, 지교회 소식을 한 곳에 모았습니다" />
   <meta property="og:image" content="img/logo.jpg" />
   <meta name="theme-color" content="#0D0B08" />
   <link rel="icon" href="img/logo.jpg" />
@@ -63,7 +63,6 @@
           <ul class="sub">
             <li><a href="#sermon" data-i18n="nav.word.sermon">설교</a></li>
             <li><a href="#books" data-i18n="nav.word.books">저서별 설교</a></li>
-            <li><a href="#devotion" data-tab="bible" data-i18n="nav.word.bible">성경</a></li>
           </ul>
         </li>
         <li class="gnb-item">
@@ -74,19 +73,10 @@
           </ul>
         </li>
         <li class="gnb-item">
-          <a href="#devotion" class="gnb-link" data-i18n="nav.devotion">경건생활</a>
-          <ul class="sub">
-            <li><a href="#devotion" data-tab="prayer" data-i18n="nav.devotion.prayer">기도</a></li>
-            <li><a href="#devotion" data-tab="praise" data-i18n="nav.devotion.praise">찬양</a></li>
-            <li><a href="#devotion" data-tab="bible" data-i18n="nav.word.bible">성경</a></li>
-          </ul>
-        </li>
-        <li class="gnb-item">
           <a href="#branch" class="gnb-link" data-i18n="nav.church">교회</a>
           <ul class="sub">
             <li><a href="#branch" data-i18n="nav.church.branch">지교회 찾기</a></li>
             <li><a href="#links" data-i18n="nav.church.links">바로가기</a></li>
-            <li><a href="#truth" data-i18n="nav.church.truth">진실의 방</a></li>
           </ul>
         </li>
         <li class="gnb-item">
@@ -110,10 +100,10 @@
     <div class="wrap hero-in">
       <p class="eyebrow" data-i18n="hero.eyebrow">EVERYDAY WITH JESUS</p>
       <h1 class="hero-title" data-i18n="hero.title">매일 매일을 주님께</h1>
-      <p class="hero-desc" data-i18n="hero.desc">기도, 찬양, 성경, 설교를 한 곳에서.</p>
+      <p class="hero-desc" data-i18n="hero.desc">설교와 치유 간증을 한 곳에서.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#sermon" data-i18n="hero.cta.sermon">오늘의 설교 듣기</a>
-        <a class="btn btn-line" href="#devotion" data-tab="prayer" data-i18n="hero.cta.prayer">함께 기도하기</a>
+        <a class="btn btn-line" href="#healfind" data-i18n="quick.healfind">치유간증 찾기</a>
       </div>
       <blockquote class="verse">
         <p data-i18n="hero.verse">예수 그리스도는 어제나 오늘이나 영원토록 동일하시니라</p>
@@ -125,9 +115,9 @@
   <!-- ───────── 퀵링크 (사랑하는교회 mLink 아이콘 줄) ───────── -->
   <section class="quick">
     <div class="wrap quick-grid">
-      <a class="quick-item" href="#devotion" data-tab="prayer"><span class="qi">🙏</span><span data-i18n="quick.prayer">매일 기도</span></a>
-      <a class="quick-item" href="#devotion" data-tab="praise"><span class="qi">🎵</span><span data-i18n="quick.praise">찬양</span></a>
-      <a class="quick-item" href="#devotion" data-tab="bible"><span class="qi">📖</span><span data-i18n="quick.bible">성경 통독</span></a>
+      <a class="quick-item" href="#sermon"><span class="qi">✝️</span><span data-i18n="nav.word.sermon">설교</span></a>
+      <a class="quick-item" href="#books"><span class="qi">📚</span><span data-i18n="nav.word.books">저서별 설교</span></a>
+      <a class="quick-item" href="#healing"><span class="qi">🕊️</span><span data-i18n="nav.healing.videos">치유 영상</span></a>
       <a class="quick-item" href="#healfind"><span class="qi">🔍</span><span data-i18n="quick.healfind">치유간증 찾기</span></a>
       <a class="quick-item" href="#branch"><span class="qi">⛪</span><span data-i18n="quick.branch">지교회 찾기</span></a>
       <a class="quick-item" href="#install"><span class="qi">📲</span><span data-i18n="quick.install">앱 설치</span></a>
@@ -205,26 +195,9 @@
     </div>
   </section>
 
-  <!-- ───────── 경건생활 (기도/찬양/성경 탭) ───────── -->
-  <section class="sec" id="devotion">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="sec.devotion">경건생활</h2>
-        <p data-i18n="sec.devotion.sub">기도 · 찬양 · 성경</p>
-      </div>
-      <div class="tabs" role="tablist">
-        <button class="tab active" role="tab" data-pane="prayer"><span>🙏</span> <span data-i18n="nav.devotion.prayer">기도</span></button>
-        <button class="tab" role="tab" data-pane="praise"><span>🎵</span> <span data-i18n="nav.devotion.praise">찬양</span></button>
-        <button class="tab" role="tab" data-pane="bible"><span>📖</span> <span data-i18n="nav.word.bible">성경</span></button>
-      </div>
-      <div class="pane active card-grid" id="list-prayer" data-pane="prayer"></div>
-      <div class="pane card-grid" id="list-praise" data-pane="praise"></div>
-      <div class="pane card-grid" id="list-bible" data-pane="bible"></div>
-    </div>
-  </section>
 
   <!-- ───────── 지교회 ───────── -->
-  <section class="sec sec-dark" id="branch">
+  <section class="sec" id="branch">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.branch">지교회 찾기</h2>
@@ -238,8 +211,8 @@
     </div>
   </section>
 
-  <!-- ───────── 바로가기 + 진실의 방 ───────── -->
-  <section class="sec" id="links">
+  <!-- ───────── 바로가기 ───────── -->
+  <section class="sec sec-dark" id="links">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="sec.links">바로가기</h2>
@@ -249,15 +222,6 @@
     </div>
   </section>
 
-  <section class="sec sec-dark" id="truth">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="sec.truth">진실의 방</h2>
-        <p data-i18n="sec.truth.sub">듣는 귀가 필요한 분께</p>
-      </div>
-      <div class="card-grid" id="list-truth"></div>
-    </div>
-  </section>
 
   <!-- ───────── 앱 설치 ───────── -->
   <section class="sec" id="install">
@@ -285,7 +249,7 @@
       <img src="img/logo.jpg" alt="" width="48" height="48" />
       <div>
         <strong data-i18n="brand.name">매매주</strong>
-        <p data-i18n="footer.desc">매일 경건생활에 필요한 기도, 찬양, 성경, 설교를 한 곳에 모았습니다.</p>
+        <p data-i18n="footer.desc">설교와 치유 간증, 지교회 소식을 한 곳에 모았습니다.</p>
       </div>
     </div>
     <div class="footer-col">
@@ -299,7 +263,6 @@
       <h4 data-i18n="nav.menu">전체메뉴</h4>
       <a href="#sermon" data-i18n="nav.word.sermon">설교</a>
       <a href="#healing" data-i18n="nav.healing">치유</a>
-      <a href="#devotion" data-i18n="nav.devotion">경건생활</a>
       <a href="#branch" data-i18n="nav.church.branch">지교회 찾기</a>
     </div>
   </div>
