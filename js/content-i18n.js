@@ -350,5 +350,16 @@ window.EWJ_CONTENT_I18N = {
   },
   "살아내는법 · 반주(MR)": {
     en: "How to Live It Out · Instrumental (MR)", ja: "生き抜く方法 · 伴奏（MR）", zh: "活出来的方法 · 伴奏（MR）", es: "Cómo vivirlo · Pista instrumental", fr: "Comment le vivre · Instrumental", sw: "Jinsi ya Kuishi · Muziki bila sauti (MR)"
+    },
+
+  /* ───── 2026-12-14 주간 자동 번역 추가 ───── */
+  "다국어 매매주 서비스를 시작합니다": {
+    en: "Launching the multilingual Everyday with Jesus service", ja: "多言語版「毎日イエスと共に」サービスを開始します", zh: "多语言版「每日与耶稣同行」服务正式上线", es: "Comienza el servicio multilingüe de Cada día con Jesús", fr: "Lancement du service multilingue Chaque jour avec Jésus", sw: "Tunaanzisha huduma ya lugha nyingi ya Kila Siku na Yesu"
+  },
+  "아래의 주소로 들어가시면 27개 자막이 있는 \n설교와 치유간증등을 만날수있습니다": {
+    en: "Visit the address below to find sermons, healing testimonies and more\nwith subtitles in 27 languages.", ja: "下記のアドレスから、27言語の字幕付きの\n説教や癒しの証しなどをご覧いただけます。", zh: "请访问下方网址，即可观看配有27种语言字幕的\n讲道与医治见证等内容。", es: "En la dirección de abajo encontrarás predicaciones, testimonios de sanidad y más\ncon subtítulos en 27 idiomas.", fr: "À l'adresse ci-dessous, retrouvez des prédications, des témoignages de guérison et plus encore\navec des sous-titres en 27 langues.", sw: "Tembelea anwani iliyo hapa chini kupata mahubiri, shuhuda za uponyaji na zaidi\nzenye manukuu katika lugha 27."
+  },
+  "다국어 매매주 바로가기": {
+    en: "Go to multilingual Everyday with Jesus", ja: "多言語版「毎日イエスと共に」へ", zh: "前往多语言版「每日与耶稣同行」", es: "Ir a Cada día con Jesús multilingüe", fr: "Accéder à Chaque jour avec Jésus multilingue", sw: "Nenda kwa Kila Siku na Yesu ya lugha nyingi"
   }
 };

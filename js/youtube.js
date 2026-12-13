@@ -1,78 +1,78 @@
 /* 자동 생성 파일 — 직접 고치지 마세요. tools/sync_youtube.py 가 만듭니다.
    설교: @biblicalpreach / 치유: @healing.testimonieS 재생목록의 언어별 제목 */
 window.EWJ_YT = {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "latest": [
   {
-   "id": "PLnKOK00-5I",
+   "id": "Z9mM-CgUAqQ",
    "t": {
-    "ko": "Real Orthodoxy vs. Fake Orthodoxy! (Psalm 119:18) | Pastor Seung-woo Byun",
-    "en": "Real Orthodoxy vs. Fake Orthodoxy! (Psalm 119:18) | Pastor Seung-woo Byun",
-    "ja": "本物の正統派 vs 偽の正統派! (詩篇 119:18) |ピョン・スンウ牧師",
-    "zh": "真正统VS假正统！ （诗篇 119:18） |卞承佑牧师",
-    "es": "¡Ortodoxia real versus ortodoxia falsa! (Salmo 119:18) | Pastor Seung-woo Byun",
-    "fr": "Vraie Orthodoxie contre Fausse Orthodoxie ! (Psaume 119 :18) | Pasteur Seung-woo Byun",
-    "sw": "الأرثوذكسية الحقيقية مقابل الأرثوذكسية المزيفة! (مزمور 119: 18) | القس سيونج وو بيون"
+    "ko": "The God Who Makes the Dreamless Dream Again! (Proverbs 3:5-6) | Pastor Kook-hee Kim",
+    "en": "The God Who Makes the Dreamless Dream Again! (Proverbs 3:5-6) | Pastor Kook-hee Kim",
+    "ja": "夢のない夢を再び叶える神！ (箴言 3:5-6) |キム・グクヒ牧師",
+    "zh": "再次做无梦之梦的神！ （箴言 3:5-6） |金国熙牧师",
+    "es": "¡El Dios que vuelve a hacer soñar sin sueños! (Proverbios 3:5-6) | Pastor Kook-hee Kim",
+    "fr": "Le Dieu qui fait à nouveau le rêve sans rêve ! (Proverbes 3:5-6) | Pasteur Kook-hee Kim",
+    "sw": "Mungu Anayefanya Ndoto Isiyo na Ndoto Tena! ( Mithali 3:5-6 ) | Mchungaji Kook-hee Kim"
    }
   },
   {
-   "id": "dPjuAC6mdNw",
+   "id": "u3FmEP9TUa0",
    "t": {
-    "ko": "한 번 사는 인생인지 두 번 사는 인생인지 꼭 알아야 하는 이유! | 허대니 목사",
-    "en": "Why You Must Know If You Live Once or Twice! | Pastor Danny Heo",
-    "ja": "一度や二度の人生なら必ず知っておくべき理由! |ダニー・ヘオ牧師",
-    "zh": "为什么你必须知道你是否活过一次或两次！ |许丹尼牧师",
-    "es": "¡Por qué debes saber si vives una o dos veces! | Pastor Danny Heo",
-    "fr": "Pourquoi vous devez savoir si vous vivez une ou deux fois ! | Pasteur Danny Heo",
-    "sw": "Kwa Nini Lazima Ujue Ikiwa Unaishi Mara Moja au Mara Mbili! | Mchungaji Danny Heo"
+    "ko": "The Lion's Roar Toward Believers (Amos 2:6-12) | Pastor Seung-jae Hong",
+    "en": "The Lion's Roar Toward Believers (Amos 2:6-12) | Pastor Seung-jae Hong",
+    "ja": "信者に対するライオンの咆哮（アモス 2:6-12）ホン・スンジェ牧師",
+    "zh": "狮子向信徒吼叫（阿摩司书 2:6-12）|洪承载牧师",
+    "es": "El rugido del león hacia los creyentes (Amós 2:6-12) | Pastor Seung-jae Hong",
+    "fr": "Le rugissement du lion vers les croyants (Amos 2 :6-12) | Pasteur Seung-jae Hong",
+    "sw": "Mngurumo wa Simba kuelekea Waumini ( Amosi 2:6-12 ) | Mchungaji Seung-jae Hong"
    }
   },
   {
-   "id": "hSIZQsfnLj8",
+   "id": "DZKjhVuKS68",
    "t": {
-    "ko": "간음한 여인들아, 하나님만 사랑하라! | 하홍석 목사",
-    "en": "Love God Alone, Not the World! | Pastor Hong-seok Ha",
-    "ja": "世界ではなく神だけを愛してください！ |ハ・ホンソク牧師",
-    "zh": "只爱神，不爱世界！ |河洪锡牧师",
-    "es": "¡Ama sólo a Dios, no al mundo! | Pastor Hong-seok Ha",
-    "fr": "Aimez Dieu seul, pas le monde ! | Pasteur Hong-seok Ha",
-    "sw": "Mpende Mungu Peke Yake, Si Ulimwengu! | Mchungaji Hong-seok Ha"
+    "ko": "Misconceptions About the Salvation of the Thief on the Cross! (Luke 23:39-43)",
+    "en": "Misconceptions About the Salvation of the Thief on the Cross! (Luke 23:39-43)",
+    "ja": "十字架上の強盗の救いに関する誤解! (ルカ 23:39-43) |パク・サンベク牧師",
+    "zh": "关于强盗在十字架上得救的误解！ （路加福音 23:39-43） |朴相白牧师",
+    "es": "¡Conceptos erróneos sobre la salvación del ladrón en la cruz! (Lucas 23:39-43)",
+    "fr": "Idées fausses sur le salut du voleur sur la croix ! (Luc 23 : 39-43) | Parc Pasteur Sang-baek",
+    "sw": "Dhana Potofu Kuhusu Wokovu wa Mwizi Msalabani! ( Luka 23:39-43 ) | Mchungaji Sang-baek Park"
    }
   },
   {
-   "id": "Bu2TfxLQCZE",
+   "id": "1YqVdIvBcjY",
    "t": {
-    "ko": "고넬료의 경건을 본받읍시다! | 임성훈 목사",
-    "en": "Let Us Follow the Godliness of Cornelius! | Pastor Sung-hoon Lim",
-    "ja": "コルネリアスの神性に従いましょう! |イム・ソンフン牧師",
-    "zh": "让我们跟随哥尼流的敬虔吧！ |林成勋牧师",
-    "es": "¡Sigamos la piedad de Cornelio! | Pastor Sung-hoon Lim",
-    "fr": "Suivons la piété de Corneille ! | Pasteur Sung-hoon Lim",
-    "sw": "Tufuate Utauwa wa Kornelio! | Mchungaji Sung-hoon Lim"
+    "ko": "Has the Moral Law Been Abolished or Not? (Matthew 5:17-20) | Pastor Seung-woo Byun",
+    "en": "Has the Moral Law Been Abolished or Not? (Matthew 5:17-20) | Pastor Seung-woo Byun",
+    "ja": "道徳律は廃止されたのか、廃止されなかったのか? (マタイ 5:17-20) |ピョン・スンウ牧師",
+    "zh": "道德律到底废除了吗？ （马太福音 5:17-20） |卞承佑牧师",
+    "es": "¿Ha sido abolida o no la ley moral? (Mateo 5:17-20) | Pastor Seung-woo Byun",
+    "fr": "La loi morale a-t-elle été abolie ou non ? (Matthieu 5 : 17-20) | Pasteur Seung-woo Byun",
+    "sw": "Je, Sheria ya Maadili Imefutwa au La? ( Mathayo 5:17-20 ) | Mchungaji Seung-woo Byun"
    }
   },
   {
-   "id": "6zcDQAI46bE",
+   "id": "6eJW3AWiLSQ",
    "t": {
-    "ko": "주일을 어떻게 지켜야 하는가? (1) | 변승우 목사",
-    "en": "How Should We Observe the Sabbath & Lord's Day? (1) | Pastor Seung-woo Byun",
-    "ja": "安息日と主の日をどのように守るべきですか? (1) |ピョン・スンウ牧師",
-    "zh": "我们应该如何守安息日和主日？ (1) |卞承佑牧师",
-    "es": "¿Cómo debemos observar el sábado y el día del Señor? (1) | Pastor Seung-woo Byun",
-    "fr": "Comment devrions-nous observer le sabbat et le jour du Seigneur ? (1) | Pasteur Seung-woo Byun",
-    "sw": "Je, Tunapaswa Kuitunzaje Sabato na Siku ya Bwana? (1) | Mchungaji Seung-woo Byun"
+    "ko": "Remember Death and Judgment! (Genesis 5:21-24) | Pastor Seong-hoon Lim",
+    "en": "Remember Death and Judgment! (Genesis 5:21-24) | Pastor Seong-hoon Lim",
+    "ja": "死と裁きを忘れないでください！ (創世記 5:21-24) |イム・ソンフン牧師",
+    "zh": "记住死亡和审判！ （创世记 5:21-24） |林成勋牧师",
+    "es": "¡Recuerda la Muerte y el Juicio! (Génesis 5:21-24) | Pastor Seong-hoon Lim",
+    "fr": "Souvenez-vous de la mort et du jugement ! (Genèse 5 : 21-24) | Pasteur Seong-hoon Lim",
+    "sw": "Kumbuka Mauti na Hukumu! (Mwanzo 5:21-24) | Mchungaji Seong-hoon Lim"
    }
   },
   {
-   "id": "ypZrh2Ljiuw",
+   "id": "oIFVpOw-IkA",
    "t": {
-    "ko": "인생의 판을 뒤집는 단 하나의 선택! | 허대니 목사",
-    "en": "The One Choice That Changes Your Life! | Pastor Danny Heo",
-    "ja": "たった一つの選択があなたの人生を変える！ |ダニー・ヘオ牧師",
-    "zh": "改变您一生的唯一选择！ |许丹尼牧师",
-    "es": "¡La única opción que cambia tu vida! | Pastor Danny Heo",
-    "fr": "Le seul choix qui change votre vie ! | Pasteur Danny Heo",
-    "sw": "Chaguo Moja Linalobadilisha Maisha Yako! | Mchungaji Danny Heo"
+    "ko": "Will You Become the Protagonist of Amazing Prophecy? (Matthew 4:13-20) | Pastor Dong-gi Lee",
+    "en": "Will You Become the Protagonist of Amazing Prophecy? (Matthew 4:13-20) | Pastor Dong-gi Lee",
+    "ja": "あなたは驚くべき予言の主人公になれるでしょうか？ (マタイ 4:13-20) |イ・ドンギ牧師",
+    "zh": "你会成为奇妙预言的主角吗？ （马太福音 4:13-20） |李东基牧师",
+    "es": "¿Te convertirás en el protagonista de Amazing Prophecy? (Mateo 4:13-20) | Pastor Dong-gi Lee",
+    "fr": "Deviendrez-vous le protagoniste d’une prophétie étonnante ? (Matthieu 4 : 13-20)",
+    "sw": "Je, Utakuwa Mhusika Mkuu wa Unabii wa Kushangaza? ( Mathayo 4:13-20 ) | Mchungaji Dong-gi Lee"
    }
   }
  ],
@@ -92,7 +92,7 @@ window.EWJ_YT = {
   },
   {
    "id": "573H67YNYhE",
-   "th": "https://i.ytimg.com/vi/573H67YNYhE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4Ik_ni2AYY4OoEIOCoAQ==&rs=AOn4CLAE_zQl0t01KWdEcVffpiDBefZk1A",
+   "th": "https://i.ytimg.com/vi/573H67YNYhE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDK_UjadfQyKQA_cpaLrfeLg0Q8dg",
    "t": {
     "ko": "미운 그 사람 위에도, 해는 뜹니다",
     "en": "The Sun Rises on That Person Too",
@@ -105,7 +105,7 @@ window.EWJ_YT = {
   },
   {
    "id": "3WkpfRPdnO0",
-   "th": "https://i.ytimg.com/vi/3WkpfRPdnO0/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I1Pri2AYY4OoEIOCoAQ==&rs=AOn4CLCfQwspuKewP7clNuBUBEAT0f5T6Q",
+   "th": "https://i.ytimg.com/vi/3WkpfRPdnO0/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAXVCzPsYheguXGEzUiyCuNab5seA",
    "t": {
     "ko": "내 단점만 보이는 날, 하나님은 내 가능성을 보십니다",
     "en": "On Days When You Only See Your Flaws, God Sees Your Potential",
@@ -118,7 +118,7 @@ window.EWJ_YT = {
   },
   {
    "id": "J7ywwTyHfiU",
-   "th": "https://i.ytimg.com/vi/J7ywwTyHfiU/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I5_ri2AYY4OoEIOCoAQ==&rs=AOn4CLAAPjkgvfx3_xFVYO3ejIqNV_jmcw",
+   "th": "https://i.ytimg.com/vi/J7ywwTyHfiU/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDzVDYoXMI-dAhNwQu82PX9_m-xsQ",
    "t": {
     "ko": "'넌 안 돼'라는 말을 들은 날, 야베스는 이렇게 기도했습니다",
     "en": "The Day You're Told 'You Can't Do It,' This Is How Jabez Prayed",
@@ -131,7 +131,7 @@ window.EWJ_YT = {
   },
   {
    "id": "N1Qtmkr6QF0",
-   "th": "https://i.ytimg.com/vi/N1Qtmkr6QF0/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I-_ri2AYY4OoEIOCoAQ==&rs=AOn4CLCUVaJ1mRyxczp2IV04-9Bbvd3n9w",
+   "th": "https://i.ytimg.com/vi/N1Qtmkr6QF0/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCnPRC90lIoWR_FE5BmYbikFIiZyA",
    "t": {
     "ko": "남들은 잘 풀리는데 나만 손해 보는 것 같은 날, 주님이 내 오른손을 붙드십니다",
     "en": "On Days When Everyone Else Is Succeeding but I Feel Like I’m Falling Behind, The Lord Takes My Ri...",
@@ -144,7 +144,7 @@ window.EWJ_YT = {
   },
   {
    "id": "MWo-f9neXDo",
-   "th": "https://i.ytimg.com/vi/MWo-f9neXDo/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4Ijvvi2AYY4OoEIOCoAQ==&rs=AOn4CLBrtUwb9-4XAhQPjp7EcjYv1n5uug",
+   "th": "https://i.ytimg.com/vi/MWo-f9neXDo/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLD6pewPvxYejmwoUNFzIsAuuMEs8A",
    "t": {
     "ko": "용서했다면서 자꾸 꺼내는 그 기억, 하나님은 다시 꺼내지 않으십니다",
     "en": "The Memories You Keep Bringing Up After Saying You've Forgiven, God Will Never Bring Up Again",
@@ -157,7 +157,7 @@ window.EWJ_YT = {
   },
   {
    "id": "zGXdd1J51fc",
-   "th": "https://i.ytimg.com/vi/zGXdd1J51fc/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4IoPvi2AYY4OoEIOCoAQ==&rs=AOn4CLCYpMuaGC1FvcRiGbe7CKeEs4OdHA",
+   "th": "https://i.ytimg.com/vi/zGXdd1J51fc/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDe3vl7bDsX1nJ5tGQhkC2plPKp3A",
    "t": {
     "ko": "혼날 줄 알았는데, 아버지는 달려 나오셨습니다",
     "en": "혼날 줄 알았는데, 아버지는 달려 나오셨습니다",
@@ -170,7 +170,7 @@ window.EWJ_YT = {
   },
   {
    "id": "qwKCZcgOWgA",
-   "th": "https://i.ytimg.com/vi/qwKCZcgOWgA/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4ItPvi2AYY4OoEIOCoAQ==&rs=AOn4CLDlMTqEmUNb8Y38vNaQBrJfdi7pLA",
+   "th": "https://i.ytimg.com/vi/qwKCZcgOWgA/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAgP6c0DUpsG1_DZoKEFRmBjqDbtg",
    "t": {
     "ko": "하나님은 기억 못 하시는 게 아니라, 기억하지 않기로 하셨습니다",
     "en": "God hasn’t forgotten; He has chosen not to remember.",
@@ -183,7 +183,7 @@ window.EWJ_YT = {
   },
   {
    "id": "g9FHlfOgBdw",
-   "th": "https://i.ytimg.com/vi/g9FHlfOgBdw/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4Iyvvi2AYY4OoEIOCoAQ==&rs=AOn4CLCis7aREmBEpgfpPttAv-DBYzBf3Q",
+   "th": "https://i.ytimg.com/vi/g9FHlfOgBdw/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDtYWyYDsDyLSt8iZNwW99fpcqnTQ",
    "t": {
     "ko": "로드발에 숨은 나를, 왕이 먼저 찾아냈습니다",
     "en": "The King Found Me First, Even When I Was Hiding in Lo-debar",
@@ -196,7 +196,7 @@ window.EWJ_YT = {
   },
   {
    "id": "ClWpeBXSYEY",
-   "th": "https://i.ytimg.com/vi/ClWpeBXSYEY/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I3fvi2AYY4OoEIOCoAQ==&rs=AOn4CLDGsIrz1U_5G-8S75CBXOPLsENXLg",
+   "th": "https://i.ytimg.com/vi/ClWpeBXSYEY/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAwW0mPx-ajSuySU0X2UGAdTZ3-XQ",
    "t": {
     "ko": "염려를 맡겼다면, 도로 가져오지 마세요",
     "en": "If you’ve entrusted your worries to God, don’t take them back",
@@ -209,7 +209,7 @@ window.EWJ_YT = {
   },
   {
    "id": "RCeR7HxtYPs",
-   "th": "https://i.ytimg.com/vi/RCeR7HxtYPs/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I8fvi2AYY4OoEIOCoAQ==&rs=AOn4CLDx5uvdLSmilgQV1ajyFexqu9PSEA",
+   "th": "https://i.ytimg.com/vi/RCeR7HxtYPs/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLANqbd1-VmkJdcQUwEwR_fgGpI_xA",
    "t": {
     "ko": "최고의 자산, 경건의 습관",
     "en": "The Greatest Asset: Habits of Godliness",
@@ -222,7 +222,7 @@ window.EWJ_YT = {
   },
   {
    "id": "xUaU6WeBDRo",
-   "th": "https://i.ytimg.com/vi/xUaU6WeBDRo/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4IhPzi2AYY4OoEIOCoAQ==&rs=AOn4CLC4zpjFtmoQ-lcDd2vA05KK_NSc-A",
+   "th": "https://i.ytimg.com/vi/xUaU6WeBDRo/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAzqri6_2-zpFEESKvY4JqEXub7Ag",
    "t": {
     "ko": "회개는 생각의 혁명입니다",
     "en": "Repentance Is a Revolution of Thought",
@@ -235,7 +235,7 @@ window.EWJ_YT = {
   },
   {
    "id": "BEHrMXpbea8",
-   "th": "https://i.ytimg.com/vi/BEHrMXpbea8/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4ImPzi2AYY4OoEIOCoAQ==&rs=AOn4CLAi9QVuNDzy9qaW5eMmZf9n1lJS4g",
+   "th": "https://i.ytimg.com/vi/BEHrMXpbea8/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAIoXDmbSGR0XUsOslO-jhFqMcpeg",
    "t": {
     "ko": "나이는 저절로 들지만, 존경은 저절로 생기지 않습니다",
     "en": "Aging happens naturally, but respect must be earned",
@@ -248,7 +248,7 @@ window.EWJ_YT = {
   },
   {
    "id": "jARfdvjGrto",
-   "th": "https://i.ytimg.com/vi/jARfdvjGrto/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4Iq_zi2AYY4OoEIOCoAQ==&rs=AOn4CLBi3diLp2HPK_y799M0eC0ou1wkUg",
+   "th": "https://i.ytimg.com/vi/jARfdvjGrto/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCPJfEcMhYa5pKAs08wxOy_dU4Ryw",
    "t": {
     "ko": "열심히 쌓았는데, 왜 어리석다 하셨을까요",
     "en": "Why was he called a fool despite all his hard work?",
@@ -261,7 +261,7 @@ window.EWJ_YT = {
   },
   {
    "id": "vn613Ynhyhw",
-   "th": "https://i.ytimg.com/vi/vn613Ynhyhw/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4Iwfzi2AYY4OoEIOCoAQ==&rs=AOn4CLCVMtgHo7tXSpJtgQOpgnDLKn7llg",
+   "th": "https://i.ytimg.com/vi/vn613Ynhyhw/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBwImaPR_gE03QwEKoS_op80cJzTQ",
    "t": {
     "ko": "기도가 모자란 게 아니라, 목마름이 없었던 겁니다",
     "en": "It's not that your prayers are insufficient, it's that you lack the thirst.",
@@ -274,7 +274,7 @@ window.EWJ_YT = {
   },
   {
    "id": "gufITV74Wi0",
-   "th": "https://i.ytimg.com/vi/gufITV74Wi0/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I1Pzi2AYY4OoEIOCoAQ==&rs=AOn4CLA2krz7-fjO3A4tyiFge1gnAQXpPA",
+   "th": "https://i.ytimg.com/vi/gufITV74Wi0/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBSoXYt6v4X7YyfB46_LsEZWhLhag",
    "t": {
     "ko": "손해 보며 사는 이유, 먼저 받았기 때문입니다",
     "en": "The Reason We Live by Giving In: Because We Received First",
@@ -287,7 +287,7 @@ window.EWJ_YT = {
   },
   {
    "id": "HApyANo-Mkg",
-   "th": "https://i.ytimg.com/vi/HApyANo-Mkg/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I6fzi2AYY4OoEIOCoAQ==&rs=AOn4CLCPSKROROkFVOEFizZ13Yt6qgOPnQ",
+   "th": "https://i.ytimg.com/vi/HApyANo-Mkg/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBw1D47hoviQSF7MIHgEojzLfsrQA",
    "t": {
     "ko": "잘못했다는 고백 다음에, 무엇이 달라졌나요",
     "en": "After Your Confession of Wrongdoing, What Has Changed?",
@@ -300,7 +300,7 @@ window.EWJ_YT = {
   },
   {
    "id": "YNpww5zNWWE",
-   "th": "https://i.ytimg.com/vi/YNpww5zNWWE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I_Pzi2AYY4OoEIOCoAQ==&rs=AOn4CLCwNQrIzjp7OoT-bz_-RcBT798FFg",
+   "th": "https://i.ytimg.com/vi/YNpww5zNWWE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCw7wK8dXNHg8lCXt2rV8fz84A7xw",
    "t": {
     "ko": "예수님이 구절 한가운데서, 책을 덮으신 이유",
     "en": "Why Jesus stopped mid-verse and closed the book",
@@ -313,7 +313,7 @@ window.EWJ_YT = {
   },
   {
    "id": "XvtVKU4TClE",
-   "th": "https://i.ytimg.com/vi/XvtVKU4TClE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4IkP3i2AYY4OoEIOCoAQ==&rs=AOn4CLBSL3c4FsvOZwJ3HXOHi_F2qrYcfg",
+   "th": "https://i.ytimg.com/vi/XvtVKU4TClE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCFjtEFJxacvzz8txQ2Jo4zkwpFeQ",
    "t": {
     "ko": "보이는 문제가 전부가 아니라, 함께한 이가 더 많습니다",
     "en": "What you see isn't everything; there are more with us",
@@ -326,7 +326,7 @@ window.EWJ_YT = {
   },
   {
    "id": "ihM37Vw6fjI",
-   "th": "https://i.ytimg.com/vi/ihM37Vw6fjI/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4IpP3i2AYY4OoEIOCoAQ==&rs=AOn4CLCrcT4sraFo-y_d73NlR8uOjSOFeQ",
+   "th": "https://i.ytimg.com/vi/ihM37Vw6fjI/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDjH3AdwOHOTHYpw5rNHDIRW4dDUg",
    "t": {
     "ko": "월급날보다, 한 사람이 돌아오는 날이 더 기다려집니다",
     "en": "I look forward more to the day a soul returns than to payday",
@@ -339,7 +339,7 @@ window.EWJ_YT = {
   },
   {
    "id": "l4PkVR2l02o",
-   "th": "https://i.ytimg.com/vi/l4PkVR2l02o/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4IuP3i2AYY4OoEIOCoAQ==&rs=AOn4CLBcQenQo4UH5KgE1IvkQMYMDPOL9g",
+   "th": "https://i.ytimg.com/vi/l4PkVR2l02o/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBNridxNn4jGj8hE-Grw9ndFh2TYg",
    "t": {
     "ko": "섬김받는 사람이 아니라, 섬기는 사람이 큰 사람입니다",
     "en": "The greatest person is not the one who is served, but the one who serves.",
@@ -352,7 +352,7 @@ window.EWJ_YT = {
   },
   {
    "id": "Gs8D8rbp-SE",
-   "th": "https://i.ytimg.com/vi/Gs8D8rbp-SE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4IzP3i2AYY4OoEIOCoAQ==&rs=AOn4CLDXLwwdq7Pya1njuVzKA7kLOjKLhQ",
+   "th": "https://i.ytimg.com/vi/Gs8D8rbp-SE/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLB71jQH2Ry1wHJ9KCA726xuFVVcCg",
    "t": {
     "ko": "'힘내'라는 말 대신, 함께 걸으시는 분이 계십니다",
     "en": "Instead of saying \"cheer up,\" there is One who walks with you",
@@ -365,7 +365,7 @@ window.EWJ_YT = {
   },
   {
    "id": "ROrG5UXVcxs",
-   "th": "https://i.ytimg.com/vi/ROrG5UXVcxs/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I3_3i2AYY4OoEIOCoAQ==&rs=AOn4CLDo962DQUC34u8cZ-ZCi6viqm80VA",
+   "th": "https://i.ytimg.com/vi/ROrG5UXVcxs/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCF1R5lYp3-1GkSRwmigX_VK-XxnQ",
    "t": {
     "ko": "'저는 못해요'가 겸손은 아닙니다, 나는 못해도 하나님은 하십니다",
     "en": "\"I can't do it\" is not humility; even if I can't, God can",
@@ -378,7 +378,7 @@ window.EWJ_YT = {
   },
   {
    "id": "5wurOzDCc5I",
-   "th": "https://i.ytimg.com/vi/5wurOzDCc5I/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQai85f_Aw4I8v3i2AYY4OoEIOCoAQ==&rs=AOn4CLBIXL8HGsCKnE9lQ7cLkByz7Wo6eQ",
+   "th": "https://i.ytimg.com/vi/5wurOzDCc5I/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDo_tdKYLdsRut21OJVCO-fYAu6VQ",
    "t": {
     "ko": "그때로 돌아갈 수 없어도, 오늘 다시 고를 수 있습니다",
     "en": "Even If You Can't Go Back, You Can Choose Again Today",
@@ -393,8 +393,8 @@ window.EWJ_YT = {
  "sermon": [
   {
    "id": "PLE0xbi2aiDxo",
-   "n": 5,
-   "v": "PLnKOK00-5I",
+   "n": 9,
+   "v": "1YqVdIvBcjY",
    "t": {
     "ko": "Sunday Sermons",
     "en": "Sunday Sermons",
@@ -407,8 +407,8 @@ window.EWJ_YT = {
   },
   {
    "id": "PLHAa4Zwb7VNA",
-   "n": 5,
-   "v": "Bu2TfxLQCZE",
+   "n": 7,
+   "v": "DZKjhVuKS68",
    "t": {
     "ko": "2nd Service Sermons",
     "en": "2nd Service Sermons",
@@ -421,8 +421,8 @@ window.EWJ_YT = {
   },
   {
    "id": "PLeTtceMHoyWM",
-   "n": 5,
-   "v": "hSIZQsfnLj8",
+   "n": 7,
+   "v": "u3FmEP9TUa0",
    "t": {
     "ko": "Young Adult Sermons",
     "en": "Young Adult Sermons",
@@ -435,8 +435,8 @@ window.EWJ_YT = {
   },
   {
    "id": "PLWeXvlCFbw-Y",
-   "n": 5,
-   "v": "dPjuAC6mdNw",
+   "n": 7,
+   "v": "Z9mM-CgUAqQ",
    "t": {
     "ko": "Student Ministry Sermons",
     "en": "Student Ministry Sermons",
@@ -452,8 +452,8 @@ window.EWJ_YT = {
   "sermons": [
    {
     "id": "PLDWdM17M7rR0",
-    "n": 4,
-    "v": "sy7rTybzGAo",
+    "n": 7,
+    "v": "6k63n5Y6-Ik",
     "t": {
      "ko": "치유 설교 · 사랑하는 사람들 모임",
      "en": "Healing Sermons",
@@ -468,8 +468,8 @@ window.EWJ_YT = {
   "disability": [
    {
     "id": "PLAAMxpqahGU0",
-    "n": 4,
-    "v": "Wf-bX2xZaj4",
+    "n": 8,
+    "v": "pGlx81BEaCk",
     "t": {
      "ko": "치유간증 · 지체장애",
      "en": "Healing Testimonies · Physical Disability",
@@ -482,8 +482,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLQCeUfeyGX6Q",
-    "n": 4,
-    "v": "8X6B_3LHyUo",
+    "n": 6,
+    "v": "u2jSdmVP7K8",
     "t": {
      "ko": "치유간증 · 청각장애",
      "en": "Healing Testimonies · Hearing Impairment",
@@ -496,8 +496,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLaVQaNJq86oY",
-    "n": 5,
-    "v": "J_50GZxY28I",
+    "n": 7,
+    "v": "OedUDhHyBdg",
     "t": {
      "ko": "치유간증 · 시각장애",
      "en": "Healing Testimonies · Visual Impairment",
@@ -512,8 +512,8 @@ window.EWJ_YT = {
   "condition": [
    {
     "id": "PLPkIFG7mW6ZE",
-    "n": 2,
-    "v": "8X6B_3LHyUo",
+    "n": 3,
+    "v": "pGlx81BEaCk",
     "t": {
      "ko": "치유간증 · 신경·뇌질환",
      "en": "Healing Testimonies · Neurological & Brain Disorders",
@@ -526,7 +526,7 @@ window.EWJ_YT = {
    },
    {
     "id": "PLBkmkjsOQfYo",
-    "n": 1,
+    "n": 2,
     "v": "IvwcxnITCmI",
     "t": {
      "ko": "치유간증 · 내분비·대사질환",
@@ -540,8 +540,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLK5Nj3hjLz30",
-    "n": 4,
-    "v": "8X6B_3LHyUo",
+    "n": 7,
+    "v": "u2jSdmVP7K8",
     "t": {
      "ko": "치유간증 · 이비인후과 질환",
      "en": "Healing Testimonies · Ear, Nose & Throat (ENT) Disorders",
@@ -554,7 +554,7 @@ window.EWJ_YT = {
    },
    {
     "id": "PLA5hnQk2LZ_Q",
-    "n": 2,
+    "n": 4,
     "v": "Wf-bX2xZaj4",
     "t": {
      "ko": "치유간증 · 근골격계 질환",
@@ -568,7 +568,7 @@ window.EWJ_YT = {
    },
    {
     "id": "PLXFBQJ-pLVJw",
-    "n": 1,
+    "n": 2,
     "v": "N7VVoQIG89s",
     "t": {
      "ko": "치유간증 · 암·종양",
@@ -582,8 +582,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLV-CB1NOo3uc",
-    "n": 5,
-    "v": "J_50GZxY28I",
+    "n": 7,
+    "v": "OedUDhHyBdg",
     "t": {
      "ko": "치유간증 · 안과 질환",
      "en": "Healing Testimonies · Eye Diseases",
@@ -654,8 +654,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLcinaLgNRyTE",
-    "n": 2,
-    "v": "V6o-zLLeJeg",
+    "n": 4,
+    "v": "u2jSdmVP7K8",
     "t": {
      "ko": "치유간증 · 청각 상실",
      "en": "Healing Testimonies · Hearing Loss",
@@ -668,7 +668,7 @@ window.EWJ_YT = {
    },
    {
     "id": "PLQ1qPsw4mHvI",
-    "n": 1,
+    "n": 2,
     "v": "J_50GZxY28I",
     "t": {
      "ko": "치유간증 · 관절염",
@@ -682,7 +682,7 @@ window.EWJ_YT = {
    },
    {
     "id": "PLYUogCkdxOkM",
-    "n": 1,
+    "n": 2,
     "v": "J_50GZxY28I",
     "t": {
      "ko": "치유간증 · 허리디스크",
