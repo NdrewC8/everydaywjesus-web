@@ -96,7 +96,8 @@
     </nav>
 
     <button class="burger" id="burger" aria-expanded="false" aria-controls="gnb" data-i18n-aria="nav.menu">
-      <span></span><span></span><span></span>
+      <span class="burger-lines"><i></i><i></i><i></i></span>
+      <b class="burger-label" data-i18n="nav.more">메뉴</b>
     </button>
   </div>
 </header>
@@ -282,6 +283,15 @@
 </main>
 
 <!-- ───────── 푸터 ───────── -->
+<!-- ───────── 모바일 하단 메뉴바 ───────── -->
+<nav class="mtab" id="mtab" aria-label="menu">
+  <a href="#sermon" data-sec="sermon"><span>✝️</span><b data-i18n="nav.word">말씀</b></a>
+  <a href="#healing" data-sec="healing"><span>🕊️</span><b data-i18n="nav.healing">치유</b></a>
+  <a href="#devotion" data-sec="devotion"><span>🙏</span><b data-i18n="nav.devotion">경건생활</b></a>
+  <a href="#branch" data-sec="branch"><span>⛪</span><b data-i18n="nav.church">교회</b></a>
+  <button type="button" id="mtabMenu"><span>☰</span><b data-i18n="nav.more">메뉴</b></button>
+</nav>
+
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">

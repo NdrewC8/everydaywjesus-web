@@ -414,6 +414,22 @@ function bindEvents() {
     burger.setAttribute('aria-expanded', String(open));
   }
   burger.addEventListener('click', () => toggleMenu());
+
+  // 모바일 하단 메뉴바: '메뉴'는 전체메뉴 열기, 보고 있는 칸의 탭을 밝게
+  const mtabMenu = $('#mtabMenu');
+  if (mtabMenu) mtabMenu.addEventListener('click', () => toggleMenu());
+  const TAB_OF = { sermon: 'sermon', shorts: 'sermon', books: 'sermon', healing: 'healing', devotion: 'devotion', branch: 'branch', links: 'branch' };
+  if ('IntersectionObserver' in window && $('#mtab')) {
+    const vis = new Map();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => vis.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      let best = null, r = 0;
+      vis.forEach((v, id) => { if (v > r) { r = v; best = id; } });
+      const tab = best && TAB_OF[best];
+      $$('#mtab a').forEach(a => a.classList.toggle('on', a.dataset.sec === tab));
+    }, { threshold: [0, .15, .3, .5, .7] });
+    Object.keys(TAB_OF).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
   // 모바일에서 대메뉴를 누르면 하위메뉴 펼치기
   $$('.gnb-item').forEach(li => {
     const link = li.querySelector('.gnb-link');

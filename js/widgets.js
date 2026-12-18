@@ -91,6 +91,7 @@
       var o = panel.classList.contains('open');
       fab.textContent = o ? t('chat.fabClose') : (fabAlert ? t('chat.fabAlert') : t('chat.fab'));
       fab.setAttribute('aria-label', t('chat.title'));
+      fab.classList.toggle('is-open', o); fab.classList.toggle('is-alert', !o && !!fabAlert); // 모바일 아이콘 모양용
     }
     function offerFollow(q) {
       var row = el('div', 'cm-act');

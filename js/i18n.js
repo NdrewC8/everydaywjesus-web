@@ -54,6 +54,7 @@
       'nav.church.official': '사랑하는교회 홈페이지',
       'nav.notice': '공지',
       'nav.menu': '전체메뉴',
+      'nav.more': "메뉴",
       'nav.close': '닫기',
 
       'lang.label': '언어',
@@ -206,6 +207,7 @@
       'nav.church.official': 'Beloved Church Website',
       'nav.notice': 'News',
       'nav.menu': 'Menu',
+      'nav.more': "Menu",
       'nav.close': 'Close',
 
       'lang.label': 'Language',
@@ -358,6 +360,7 @@
       'nav.church.official': '愛する教会ホームページ',
       'nav.notice': 'お知らせ',
       'nav.menu': 'メニュー',
+      'nav.more': "メニュー",
       'nav.close': '閉じる',
 
       'lang.label': '言語',
@@ -510,6 +513,7 @@
       'nav.church.official': '爱的教会官网',
       'nav.notice': '公告',
       'nav.menu': '菜单',
+      'nav.more': "菜单",
       'nav.close': '关闭',
 
       'lang.label': '语言',
@@ -662,6 +666,7 @@
       'nav.church.official': 'Sitio de Beloved Church',
       'nav.notice': 'Avisos',
       'nav.menu': 'Menú',
+      'nav.more': "Menú",
       'nav.close': 'Cerrar',
 
       'lang.label': 'Idioma',
@@ -814,6 +819,7 @@
       'nav.church.official': 'Site de Beloved Church',
       'nav.notice': 'Annonces',
       'nav.menu': 'Menu',
+      'nav.more': "Menu",
       'nav.close': 'Fermer',
 
       'lang.label': 'Langue',
@@ -966,6 +972,7 @@
       'nav.church.official': 'Tovuti ya Beloved Church',
       'nav.notice': 'Matangazo',
       'nav.menu': 'Menyu',
+      'nav.more': "Menyu",
       'nav.close': 'Funga',
 
       'lang.label': 'Lugha',

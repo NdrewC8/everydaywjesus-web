@@ -71,11 +71,14 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
 .sub a { display: block; padding: 9px 14px; border-radius: 8px; font-size: 14px; color: var(--text-dim); white-space: nowrap; }
 .sub a:hover { background: var(--gold-dim); color: var(--gold-light); }
 
-.burger { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
-.burger span { width: 20px; height: 2px; background: var(--gold); transition: transform .2s, opacity .2s; }
-.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.menu-open .burger span:nth-child(2) { opacity: 0; }
-.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+/* 햄버거: 금색 테두리 + '메뉴' 글자로 눈에 잘 띄게 */
+.burger { display: none; height: 42px; padding: 0 14px 0 12px; background: rgba(201, 168, 76, .14); border: 1.5px solid var(--gold); border-radius: 21px; cursor: pointer; align-items: center; gap: 8px; color: var(--gold-light); }
+.burger-lines { display: flex; flex-direction: column; gap: 4px; }
+.burger-lines i { display: block; width: 18px; height: 2px; border-radius: 1px; background: var(--gold-light); transition: transform .2s, opacity .2s; }
+.burger-label { font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.menu-open .burger-lines i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-open .burger-lines i:nth-child(2) { opacity: 0; }
+.menu-open .burger-lines i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* ── 히어로 ── */
 .hero { position: relative; overflow: hidden; padding: 110px 0 90px; text-align: center; background: radial-gradient(ellipse at 50% 0%, #2a2213 0%, var(--deep) 70%); }
@@ -305,3 +308,34 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
 .shorts-more { margin-top: 14px; text-align: right; }
 .shorts-more a { color: var(--gold-light); font-size: 14px; }
 @media (max-width: 600px) { .shorts-row { grid-auto-columns: 150px; } }
+
+/* ── 모바일 하단 메뉴바 ── */
+.mtab { display: none; }
+@media (max-width: 900px) {
+  .mtab { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: rgba(13, 11, 8, .96); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
+  .mtab a, .mtab button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 60px;
+    background: none; border: 0; color: var(--text-dim); font: inherit; cursor: pointer; }
+  .mtab span { font-size: 19px; line-height: 1; }
+  .mtab b { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding: 0 2px; }
+  .mtab a.on { color: var(--gold-light); }
+  .mtab a.on b { color: var(--gold-light); }
+  /* 모바일에서는 챗봇 버튼을 둥근 아이콘으로 작게 (내용을 덜 가리도록) */
+  #chatFab { bottom: calc(72px + env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; border-radius: 50%; font-size: 0; display: grid; place-items: center; }
+  #chatFab::before { content: '💬'; font-size: 22px; }
+  .menu-open #chatFab { display: none; }
+  #chatFab.is-open::before { content: '✕'; font-size: 20px; color: var(--gold-light); }
+  #chatFab.is-alert::after { content: ''; position: absolute; top: 4px; right: 4px; width: 11px; height: 11px; border-radius: 50%; background: #e0524a; }
+  #chatPanel { bottom: calc(132px + env(safe-area-inset-bottom)); height: min(520px, calc(100vh - 200px)); }
+  .footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .gnb { padding-bottom: 80px !important; }
+}
+
+/* ── 모바일: 카드 칸을 옆으로 넘기기 (세로로 너무 길어지지 않게) ── */
+@media (max-width: 600px) {
+  .card-grid, .pane.active.card-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
+  .card-grid::-webkit-scrollbar { display: none; }
+  .card-grid > * { scroll-snap-align: start; }
+  .card-grid .vcard:hover { transform: none; }
+}
