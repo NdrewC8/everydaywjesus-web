@@ -1,82 +1,95 @@
 /* 자동 생성 파일 — 직접 고치지 마세요. tools/sync_youtube.py 가 만듭니다.
    설교: @biblicalpreach / 치유: @healing.testimonieS 재생목록의 언어별 제목 */
 window.EWJ_YT = {
- "updated": "2026-12-14",
+ "updated": "2026-12-18",
  "latest": [
   {
-   "id": "Z9mM-CgUAqQ",
+   "id": "bVHeEaNidc4",
    "t": {
-    "ko": "The God Who Makes the Dreamless Dream Again! (Proverbs 3:5-6) | Pastor Kook-hee Kim",
-    "en": "The God Who Makes the Dreamless Dream Again! (Proverbs 3:5-6) | Pastor Kook-hee Kim",
-    "ja": "夢のない夢を再び叶える神！ (箴言 3:5-6) |キム・グクヒ牧師",
-    "zh": "再次做无梦之梦的神！ （箴言 3:5-6） |金国熙牧师",
-    "es": "¡El Dios que vuelve a hacer soñar sin sueños! (Proverbios 3:5-6) | Pastor Kook-hee Kim",
-    "fr": "Le Dieu qui fait à nouveau le rêve sans rêve ! (Proverbes 3:5-6) | Pasteur Kook-hee Kim",
-    "sw": "Mungu Anayefanya Ndoto Isiyo na Ndoto Tena! ( Mithali 3:5-6 ) | Mchungaji Kook-hee Kim"
+    "ko": "What, How, and How Much Are You Giving to the Lord? (Mark 12:13-17) | Pastor Danny Heo",
+    "en": "What, How, and How Much Are You Giving to the Lord? (Mark 12:13-17) | Pastor Danny Heo",
+    "ja": "あなたは主に何を、どのように、そしていくら与えていますか? (マルコ 12:13-17) |ダニー・ヘオ牧師",
+    "zh": "你正在向主奉献什么、如何奉献以及奉献多少？ （马可福音 12:13-17） |许丹尼牧师",
+    "es": "¿Qué, cómo y cuánto le estás dando al Señor? (Marcos 12:13-17) | Pastor Danny Heo",
+    "fr": "Quoi, comment et combien donnez-vous au Seigneur ? (Marc 12 : 13-17) | Pasteur Danny Heo",
+    "sw": "ماذا وكيف وكم تعطي للرب؟ (مرقس 12: 13-17) | القس داني هيو"
    }
   },
   {
-   "id": "u3FmEP9TUa0",
+   "id": "YdiL0mJl3yI",
    "t": {
-    "ko": "The Lion's Roar Toward Believers (Amos 2:6-12) | Pastor Seung-jae Hong",
-    "en": "The Lion's Roar Toward Believers (Amos 2:6-12) | Pastor Seung-jae Hong",
-    "ja": "信者に対するライオンの咆哮（アモス 2:6-12）ホン・スンジェ牧師",
-    "zh": "狮子向信徒吼叫（阿摩司书 2:6-12）|洪承载牧师",
-    "es": "El rugido del león hacia los creyentes (Amós 2:6-12) | Pastor Seung-jae Hong",
-    "fr": "Le rugissement du lion vers les croyants (Amos 2 :6-12) | Pasteur Seung-jae Hong",
-    "sw": "Mngurumo wa Simba kuelekea Waumini ( Amosi 2:6-12 ) | Mchungaji Seung-jae Hong"
+    "ko": "The Paths of the Righteous and the Wicked We Shall Walk (Psalm 1:6) | Pastor Sung-hun Im",
+    "en": "The Paths of the Righteous and the Wicked We Shall Walk (Psalm 1:6) | Pastor Sung-hun Im",
+    "ja": "義人と悪人の道を私たちは歩む（詩篇 1:6） |イム・ソンフン牧師",
+    "zh": "我们要走义人和恶人的路（诗篇 1:6） |林成勋牧师",
+    "es": "Las sendas de los justos y de los impíos caminaremos (Salmo 1:6) | Pastor Sung-hun Im",
+    "fr": "Les sentiers des justes et des méchants que nous suivrons (Psaume 1 : 6) | Pasteur Sung-hun Im",
+    "sw": "Njia za Wenye Haki na Waovu Tutaziendea (Zaburi 1:6) | Mchungaji Sung-hun Im"
    }
   },
   {
-   "id": "DZKjhVuKS68",
+   "id": "grg-A0H7dwE",
    "t": {
-    "ko": "Misconceptions About the Salvation of the Thief on the Cross! (Luke 23:39-43)",
-    "en": "Misconceptions About the Salvation of the Thief on the Cross! (Luke 23:39-43)",
-    "ja": "十字架上の強盗の救いに関する誤解! (ルカ 23:39-43) |パク・サンベク牧師",
-    "zh": "关于强盗在十字架上得救的误解！ （路加福音 23:39-43） |朴相白牧师",
-    "es": "¡Conceptos erróneos sobre la salvación del ladrón en la cruz! (Lucas 23:39-43)",
-    "fr": "Idées fausses sur le salut du voleur sur la croix ! (Luc 23 : 39-43) | Parc Pasteur Sang-baek",
-    "sw": "Dhana Potofu Kuhusu Wokovu wa Mwizi Msalabani! ( Luka 23:39-43 ) | Mchungaji Sang-baek Park"
+    "ko": "How Should We Keep the Lord's Day? (3) (Revelation 1:10-16) | Pastor Seung-woo Byun",
+    "en": "How Should We Keep the Lord's Day? (3) (Revelation 1:10-16) | Pastor Seung-woo Byun",
+    "ja": "主の日をどのように守るべきでしょうか？ (3) (黙示録 1:10-16) |ピョン・スンウ牧師",
+    "zh": "我们该如何守主日？ (3) (启示录 1:10-16) |卞承佑牧师",
+    "es": "¿Cómo debemos guardar el día del Señor? (3) (Apocalipsis 1:10-16) | Pastor Seung-woo Byun",
+    "fr": "Comment devrions-nous observer le jour du Seigneur ? (3) (Apocalypse 1:10-16)",
+    "sw": "كيف يجب أن نحافظ على يوم الرب؟ (٣) (رؤيا ١: ١٠- ١٦) | القس سيونج وو بيون"
    }
   },
   {
-   "id": "1YqVdIvBcjY",
+   "id": "NGnuT_Swzok",
    "t": {
-    "ko": "Has the Moral Law Been Abolished or Not? (Matthew 5:17-20) | Pastor Seung-woo Byun",
-    "en": "Has the Moral Law Been Abolished or Not? (Matthew 5:17-20) | Pastor Seung-woo Byun",
-    "ja": "道徳律は廃止されたのか、廃止されなかったのか? (マタイ 5:17-20) |ピョン・スンウ牧師",
-    "zh": "道德律到底废除了吗？ （马太福音 5:17-20） |卞承佑牧师",
-    "es": "¿Ha sido abolida o no la ley moral? (Mateo 5:17-20) | Pastor Seung-woo Byun",
-    "fr": "La loi morale a-t-elle été abolie ou non ? (Matthieu 5 : 17-20) | Pasteur Seung-woo Byun",
-    "sw": "Je, Sheria ya Maadili Imefutwa au La? ( Mathayo 5:17-20 ) | Mchungaji Seung-woo Byun"
+    "ko": "The Greatest Faith Shown by Joseph! (Acts 7:9-16) | Pastor Se-hoon Park",
+    "en": "The Greatest Faith Shown by Joseph! (Acts 7:9-16) | Pastor Se-hoon Park",
+    "ja": "ヨセフが示した最大の信仰! (使徒 7:9-16) |パク・セフン牧師",
+    "zh": "约瑟所表现出的最伟大的信心！ （使徒行传 7:9-16） |朴世勋牧师",
+    "es": "¡La fe más grande mostrada por José! (Hechos 7:9-16) | Parque Pastor Se-hoon",
+    "fr": "La plus grande foi démontrée par Joseph ! (Actes 7 :9-16) | Parc du pasteur Se-hoon",
+    "sw": "Imani Kubwa Zaidi Iliyoonyeshwa na Yosefu! ( Matendo 7:9-16 ) | Mchungaji Se-hoon Park"
    }
   },
   {
-   "id": "6eJW3AWiLSQ",
+   "id": "kbEcXhgn7Gc",
    "t": {
-    "ko": "Remember Death and Judgment! (Genesis 5:21-24) | Pastor Seong-hoon Lim",
-    "en": "Remember Death and Judgment! (Genesis 5:21-24) | Pastor Seong-hoon Lim",
-    "ja": "死と裁きを忘れないでください！ (創世記 5:21-24) |イム・ソンフン牧師",
-    "zh": "记住死亡和审判！ （创世记 5:21-24） |林成勋牧师",
-    "es": "¡Recuerda la Muerte y el Juicio! (Génesis 5:21-24) | Pastor Seong-hoon Lim",
-    "fr": "Souvenez-vous de la mort et du jugement ! (Genèse 5 : 21-24) | Pasteur Seong-hoon Lim",
-    "sw": "Kumbuka Mauti na Hukumu! (Mwanzo 5:21-24) | Mchungaji Seong-hoon Lim"
+    "ko": "What on Earth Is Faith? (Hebrews 11:1-40) | Pastor Danny Heo",
+    "en": "What on Earth Is Faith? (Hebrews 11:1-40) | Pastor Danny Heo",
+    "ja": "信仰とは一体何でしょうか？ (ヘブライ人への手紙 11:1-40) |ダニー・ヘオ牧師",
+    "zh": "信仰到底是什么？ （希伯来书 11:1-40） |许丹尼牧师",
+    "es": "¿Qué diablos es la fe? (Hebreos 11:1-40) | Pastor Danny Heo",
+    "fr": "Qu’est-ce que la foi ? (Hébreux 11 : 1-40) | Pasteur Danny Heo",
+    "sw": "Imani Ni Nini Duniani? ( Waebrania 11:1-40 ) | Mchungaji Danny Heo"
    }
   },
   {
-   "id": "oIFVpOw-IkA",
+   "id": "IzzA3NCxWAU",
    "t": {
-    "ko": "Will You Become the Protagonist of Amazing Prophecy? (Matthew 4:13-20) | Pastor Dong-gi Lee",
-    "en": "Will You Become the Protagonist of Amazing Prophecy? (Matthew 4:13-20) | Pastor Dong-gi Lee",
-    "ja": "あなたは驚くべき予言の主人公になれるでしょうか？ (マタイ 4:13-20) |イ・ドンギ牧師",
-    "zh": "你会成为奇妙预言的主角吗？ （马太福音 4:13-20） |李东基牧师",
-    "es": "¿Te convertirás en el protagonista de Amazing Prophecy? (Mateo 4:13-20) | Pastor Dong-gi Lee",
-    "fr": "Deviendrez-vous le protagoniste d’une prophétie étonnante ? (Matthieu 4 : 13-20)",
-    "sw": "Je, Utakuwa Mhusika Mkuu wa Unabii wa Kushangaza? ( Mathayo 4:13-20 ) | Mchungaji Dong-gi Lee"
+    "ko": "Is It God's House or a Demon's House? (Luke 11:24-26) | Pastor Sang-baek Park",
+    "en": "Is It God's House or a Demon's House? (Luke 11:24-26) | Pastor Sang-baek Park",
+    "ja": "そこは神の家か悪魔の家か？ (ルカ 11:24-26) |パク・サンベク牧師",
+    "zh": "这是神的家还是恶魔的家？ （路加福音 11:24-26） |朴相白牧师",
+    "es": "¿Es la casa de Dios o la casa de un demonio? (Lucas 11:24-26) | Parque Pastor Sang-baek",
+    "fr": "Est-ce la maison de Dieu ou la maison d'un démon ? (Luc 11 : 24-26) | Parc Pasteur Sang-baek",
+    "sw": "Je, ni Nyumba ya Mungu au Nyumba ya Mapepo? ( Luka 11:24-26 ) | Mchungaji Sang-baek Park"
    }
   }
  ],
  "shorts": [
+  {
+   "id": "bXF0pl1xHMQ",
+   "th": "https://i.ytimg.com/vi/bXF0pl1xHMQ/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBPuz96pf7biwKCE_Db6g0okANSIA",
+   "t": {
+    "ko": "\"나중에 믿으면 되지\" 십자가 강도를 오해하면 안 되는 이유",
+    "en": "Why You Shouldn't Misunderstand the Thief on the Cross (Luke 23:42-43)",
+    "ja": "「あとで信じればいい」？十字架の強盗を誤解してはいけない理由",
+    "zh": "“以后再信就行”？别误解十字架上的强盗（路加福音23:42-43）",
+    "es": "Por qué no debes malinterpretar al ladrón en la cruz (Lucas 23:42-43)",
+    "fr": "Pourquoi ne pas mal comprendre le brigand sur la croix (Luc 23:42-43)",
+    "sw": "Kwa Nini Usimwelewe Vibaya Mwizi Msalabani (Luka 23:42-43)"
+   }
+  },
   {
    "id": "u3O0m2hEPs0",
    "th": "https://i.ytimg.com/vi/u3O0m2hEPs0/oar2.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCogg9_3aJ3KMedOgzBBv6rPd-0fQ",
@@ -375,26 +388,13 @@ window.EWJ_YT = {
     "fr": "\"I can't do it\" is not humility; even if I can't, God can",
     "sw": "\"I can't do it\" is not humility; even if I can't, God can"
    }
-  },
-  {
-   "id": "5wurOzDCc5I",
-   "th": "https://i.ytimg.com/vi/5wurOzDCc5I/sardefault.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDo_tdKYLdsRut21OJVCO-fYAu6VQ",
-   "t": {
-    "ko": "그때로 돌아갈 수 없어도, 오늘 다시 고를 수 있습니다",
-    "en": "Even If You Can't Go Back, You Can Choose Again Today",
-    "ja": "Even If You Can't Go Back, You Can Choose Again Today",
-    "zh": "Even If You Can't Go Back, You Can Choose Again Today",
-    "es": "Even If You Can't Go Back, You Can Choose Again Today",
-    "fr": "Even If You Can't Go Back, You Can Choose Again Today",
-    "sw": "Even If You Can't Go Back, You Can Choose Again Today"
-   }
   }
  ],
  "sermon": [
   {
    "id": "PLE0xbi2aiDxo",
-   "n": 9,
-   "v": "1YqVdIvBcjY",
+   "n": 12,
+   "v": "grg-A0H7dwE",
    "t": {
     "ko": "Sunday Sermons",
     "en": "Sunday Sermons",
@@ -407,8 +407,8 @@ window.EWJ_YT = {
   },
   {
    "id": "PLHAa4Zwb7VNA",
-   "n": 7,
-   "v": "DZKjhVuKS68",
+   "n": 10,
+   "v": "YdiL0mJl3yI",
    "t": {
     "ko": "2nd Service Sermons",
     "en": "2nd Service Sermons",
@@ -421,8 +421,8 @@ window.EWJ_YT = {
   },
   {
    "id": "PLeTtceMHoyWM",
-   "n": 7,
-   "v": "u3FmEP9TUa0",
+   "n": 10,
+   "v": "bVHeEaNidc4",
    "t": {
     "ko": "Young Adult Sermons",
     "en": "Young Adult Sermons",
@@ -435,8 +435,8 @@ window.EWJ_YT = {
   },
   {
    "id": "PLWeXvlCFbw-Y",
-   "n": 7,
-   "v": "Z9mM-CgUAqQ",
+   "n": 10,
+   "v": "NGnuT_Swzok",
    "t": {
     "ko": "Student Ministry Sermons",
     "en": "Student Ministry Sermons",
@@ -452,8 +452,8 @@ window.EWJ_YT = {
   "sermons": [
    {
     "id": "PLDWdM17M7rR0",
-    "n": 7,
-    "v": "6k63n5Y6-Ik",
+    "n": 9,
+    "v": "3mXnk4ty3JY",
     "t": {
      "ko": "치유 설교 · 사랑하는 사람들 모임",
      "en": "Healing Sermons",
@@ -468,8 +468,8 @@ window.EWJ_YT = {
   "disability": [
    {
     "id": "PLAAMxpqahGU0",
-    "n": 8,
-    "v": "pGlx81BEaCk",
+    "n": 10,
+    "v": "200wLIcEr4w",
     "t": {
      "ko": "치유간증 · 지체장애",
      "en": "Healing Testimonies · Physical Disability",
@@ -482,8 +482,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLQCeUfeyGX6Q",
-    "n": 6,
-    "v": "u2jSdmVP7K8",
+    "n": 7,
+    "v": "qvI2u6ZkeZU",
     "t": {
      "ko": "치유간증 · 청각장애",
      "en": "Healing Testimonies · Hearing Impairment",
@@ -496,8 +496,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLaVQaNJq86oY",
-    "n": 7,
-    "v": "OedUDhHyBdg",
+    "n": 8,
+    "v": "MCm7VuDP2lA",
     "t": {
      "ko": "치유간증 · 시각장애",
      "en": "Healing Testimonies · Visual Impairment",
@@ -512,8 +512,8 @@ window.EWJ_YT = {
   "condition": [
    {
     "id": "PLPkIFG7mW6ZE",
-    "n": 3,
-    "v": "pGlx81BEaCk",
+    "n": 6,
+    "v": "200wLIcEr4w",
     "t": {
      "ko": "치유간증 · 신경·뇌질환",
      "en": "Healing Testimonies · Neurological & Brain Disorders",
@@ -526,8 +526,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLBkmkjsOQfYo",
-    "n": 2,
-    "v": "IvwcxnITCmI",
+    "n": 4,
+    "v": "V9HPqjhs3i4",
     "t": {
      "ko": "치유간증 · 내분비·대사질환",
      "en": "Healing Testimonies · Endocrine & Metabolic Diseases",
@@ -540,8 +540,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLK5Nj3hjLz30",
-    "n": 7,
-    "v": "u2jSdmVP7K8",
+    "n": 8,
+    "v": "qvI2u6ZkeZU",
     "t": {
      "ko": "치유간증 · 이비인후과 질환",
      "en": "Healing Testimonies · Ear, Nose & Throat (ENT) Disorders",
@@ -554,8 +554,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLA5hnQk2LZ_Q",
-    "n": 4,
-    "v": "Wf-bX2xZaj4",
+    "n": 6,
+    "v": "200wLIcEr4w",
     "t": {
      "ko": "치유간증 · 근골격계 질환",
      "en": "Healing Testimonies · Musculoskeletal Disorders",
@@ -568,8 +568,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLXFBQJ-pLVJw",
-    "n": 2,
-    "v": "N7VVoQIG89s",
+    "n": 5,
+    "v": "V9HPqjhs3i4",
     "t": {
      "ko": "치유간증 · 암·종양",
      "en": "Healing Testimonies · Cancer & Tumors",
@@ -582,8 +582,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLV-CB1NOo3uc",
-    "n": 7,
-    "v": "OedUDhHyBdg",
+    "n": 8,
+    "v": "MCm7VuDP2lA",
     "t": {
      "ko": "치유간증 · 안과 질환",
      "en": "Healing Testimonies · Eye Diseases",
@@ -654,8 +654,8 @@ window.EWJ_YT = {
    },
    {
     "id": "PLcinaLgNRyTE",
-    "n": 4,
-    "v": "u2jSdmVP7K8",
+    "n": 5,
+    "v": "qvI2u6ZkeZU",
     "t": {
      "ko": "치유간증 · 청각 상실",
      "en": "Healing Testimonies · Hearing Loss",
@@ -669,7 +669,7 @@ window.EWJ_YT = {
    {
     "id": "PLQ1qPsw4mHvI",
     "n": 2,
-    "v": "J_50GZxY28I",
+    "v": "E9WFNlXDcuY",
     "t": {
      "ko": "치유간증 · 관절염",
      "en": "Healing Testimonies · Arthritis",
@@ -683,7 +683,7 @@ window.EWJ_YT = {
    {
     "id": "PLYUogCkdxOkM",
     "n": 2,
-    "v": "J_50GZxY28I",
+    "v": "QjJOC7WkbkY",
     "t": {
      "ko": "치유간증 · 허리디스크",
      "en": "Healing Testimonies · Lumbar Disc Herniation",
