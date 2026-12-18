@@ -338,4 +338,10 @@ body:not([data-lang="ko"]) .logo-text small { display: none; }
   .card-grid::-webkit-scrollbar { display: none; }
   .card-grid > * { scroll-snap-align: start; }
   .card-grid .vcard:hover { transform: none; }
+  /* 바로가기: 3줄씩 묶어 옆으로 넘기기 */
+  .link-grid { grid-template-columns: none; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 80%; gap: 10px 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
+  .link-grid::-webkit-scrollbar { display: none; }
+  .link-grid > * { scroll-snap-align: start; }
+  .link-grid .lcard { padding: 14px; }
 }
