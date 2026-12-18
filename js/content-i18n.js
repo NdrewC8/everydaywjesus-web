@@ -361,5 +361,8 @@ window.EWJ_CONTENT_I18N = {
   },
   "다국어 매매주 바로가기": {
     en: "Go to multilingual Everyday with Jesus", ja: "多言語版「毎日イエスと共に」へ", zh: "前往多语言版「每日与耶稣同行」", es: "Ir a Cada día con Jesús multilingüe", fr: "Accéder à Chaque jour avec Jésus multilingue", sw: "Nenda kwa Kila Siku na Yesu ya lugha nyingi"
+    },
+  "다국어 매매주 서비스시작": {
+    en: "Multilingual Everyday with Jesus service launched", ja: "多言語版「毎日イエスと共に」サービス開始", zh: "多语言版「每日与耶稣同行」服务上线", es: "Inicio del servicio multilingüe de Cada día con Jesús", fr: "Lancement du service multilingue Chaque jour avec Jésus", sw: "Huduma ya lugha nyingi ya Kila Siku na Yesu imeanza"
   }
 };
