@@ -49,6 +49,9 @@ HEAL_GROUP = {
 SHORTS_PLAYLIST = 'PLftzoJofcs1Q'
 SHORTS_LIMIT = 24
 
+# 채널에 한국어 제목이 없는 영상의 한국어 제목 (영상 ID → 제목)
+KO_TITLES_FILE = ROOT / 'tools' / 'yt_ko_titles.json'
+
 # 공개 목록에 넣지 않을 재생목록 (예: 내부 보관용 '미저장영상')
 EXCLUDE = {'PLjWI_bHo4JfndSLsGnt6jcr51C5xFB2fN'}
 HANGUL = re.compile(r'[가-힣]')
@@ -235,6 +238,16 @@ def main():
             continue
         data['healing'][group].append(info)
         print('치유', group, pid, info['n'], info['t']['en'])
+
+    # 채널에 한국어 제목이 없으면(한국어 화면에도 영어 제목이 오면) 보충 표의 한국어 제목을 쓴다
+    ko_titles = json.loads(KO_TITLES_FILE.read_text(encoding='utf-8')) if KO_TITLES_FILE.exists() else {}
+    for v in data['latest'] + data['shorts']:
+        if HANGUL.search(v['t'].get('ko', '')):
+            continue
+        if v['id'] in ko_titles:
+            v['t']['ko'] = ko_titles[v['id']]
+        else:
+            warn.append(f"한국어 제목 없음(tools/yt_ko_titles.json 에 추가 필요): {v['id']} {v['t'].get('en', '')}")
 
     if not data['sermon'] or not data['healing']['disability']:
         print('결과가 비어 있어 저장하지 않습니다.', file=sys.stderr)

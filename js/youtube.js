@@ -6,7 +6,7 @@ window.EWJ_YT = {
   {
    "id": "bVHeEaNidc4",
    "t": {
-    "ko": "What, How, and How Much Are You Giving to the Lord? (Mark 12:13-17) | Pastor Danny Heo",
+    "ko": "당신은 주님께 무엇을, 어떻게, 얼마나 드리고 있습니까? (막 12:13-17) | 허대니 목사",
     "en": "What, How, and How Much Are You Giving to the Lord? (Mark 12:13-17) | Pastor Danny Heo",
     "ja": "あなたは主に何を、どのように、そしていくら与えていますか? (マルコ 12:13-17) |ダニー・ヘオ牧師",
     "zh": "你正在向主奉献什么、如何奉献以及奉献多少？ （马可福音 12:13-17） |许丹尼牧师",
@@ -18,7 +18,7 @@ window.EWJ_YT = {
   {
    "id": "YdiL0mJl3yI",
    "t": {
-    "ko": "The Paths of the Righteous and the Wicked We Shall Walk (Psalm 1:6) | Pastor Sung-hun Im",
+    "ko": "우리가 걸어갈 의인의 길과 악인의 길 (시 1:6) | 임성훈 목사",
     "en": "The Paths of the Righteous and the Wicked We Shall Walk (Psalm 1:6) | Pastor Sung-hun Im",
     "ja": "義人と悪人の道を私たちは歩む（詩篇 1:6） |イム・ソンフン牧師",
     "zh": "我们要走义人和恶人的路（诗篇 1:6） |林成勋牧师",
@@ -30,7 +30,7 @@ window.EWJ_YT = {
   {
    "id": "grg-A0H7dwE",
    "t": {
-    "ko": "How Should We Keep the Lord's Day? (3) (Revelation 1:10-16) | Pastor Seung-woo Byun",
+    "ko": "주일을 어떻게 지켜야 하는가? (3) (계 1:10-16) | 변승우 목사",
     "en": "How Should We Keep the Lord's Day? (3) (Revelation 1:10-16) | Pastor Seung-woo Byun",
     "ja": "主の日をどのように守るべきでしょうか？ (3) (黙示録 1:10-16) |ピョン・スンウ牧師",
     "zh": "我们该如何守主日？ (3) (启示录 1:10-16) |卞承佑牧师",
@@ -42,7 +42,7 @@ window.EWJ_YT = {
   {
    "id": "NGnuT_Swzok",
    "t": {
-    "ko": "The Greatest Faith Shown by Joseph! (Acts 7:9-16) | Pastor Se-hoon Park",
+    "ko": "요셉이 보여 준 가장 위대한 믿음! (행 7:9-16) | 박세훈 목사",
     "en": "The Greatest Faith Shown by Joseph! (Acts 7:9-16) | Pastor Se-hoon Park",
     "ja": "ヨセフが示した最大の信仰! (使徒 7:9-16) |パク・セフン牧師",
     "zh": "约瑟所表现出的最伟大的信心！ （使徒行传 7:9-16） |朴世勋牧师",
@@ -54,7 +54,7 @@ window.EWJ_YT = {
   {
    "id": "kbEcXhgn7Gc",
    "t": {
-    "ko": "What on Earth Is Faith? (Hebrews 11:1-40) | Pastor Danny Heo",
+    "ko": "도대체 믿음이란 무엇인가? (히 11:1-40) | 허대니 목사",
     "en": "What on Earth Is Faith? (Hebrews 11:1-40) | Pastor Danny Heo",
     "ja": "信仰とは一体何でしょうか？ (ヘブライ人への手紙 11:1-40) |ダニー・ヘオ牧師",
     "zh": "信仰到底是什么？ （希伯来书 11:1-40） |许丹尼牧师",
@@ -66,7 +66,7 @@ window.EWJ_YT = {
   {
    "id": "IzzA3NCxWAU",
    "t": {
-    "ko": "Is It God's House or a Demon's House? (Luke 11:24-26) | Pastor Sang-baek Park",
+    "ko": "하나님의 집인가, 귀신의 집인가? (눅 11:24-26) | 박상백 목사",
     "en": "Is It God's House or a Demon's House? (Luke 11:24-26) | Pastor Sang-baek Park",
     "ja": "そこは神の家か悪魔の家か？ (ルカ 11:24-26) |パク・サンベク牧師",
     "zh": "这是神的家还是恶魔的家？ （路加福音 11:24-26） |朴相白牧师",
